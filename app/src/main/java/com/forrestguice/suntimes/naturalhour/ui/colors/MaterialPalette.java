@@ -142,10 +142,10 @@ public class MaterialPalette
     public static int[] lime = new int[] { R.color.lime_50, R.color.lime_100, R.color.lime_200, R.color.lime_300, R.color.lime_400, R.color.lime_500, R.color.lime_600, R.color.lime_700, R.color.lime_800, R.color.lime_900, R.color.lime_900,
             R.color.lime_a100, R.color.lime_a200, R.color.lime_a400, R.color.lime_a700 };
 
-    public static int[] light_green = new int[] { R.color.light_green_50, R.color.light_green_100, R.color.light_green_200, R.color.light_green_300, R.color.light_green_400, R.color.light_green_500, R.color.light_green_600, R.color.light_green_700, R.color.light_green_800, R.color.light_green_900, R.color.light_green_900,
+    public static int[] light_green = new int[] { R.color.light_green_50, R.color.light_green_100, R.color.light_green_200, R.color.light_green_300, R.color.light_green_400, R.color.light_green_500, R.color.light_green_600, R.color.light_green_700, R.color.light_green_800, R.color.light_green_900, R.color.light_green_999,
             R.color.light_green_a100, R.color.light_green_a200, R.color.light_green_a400, R.color.light_green_a700 };
 
-    public static int[] green = new int[] { R.color.green_50, R.color.green_100, R.color.green_200, R.color.green_300, R.color.green_400, R.color.green_500, R.color.green_600, R.color.green_700, R.color.green_800, R.color.green_900, R.color.green_900,
+    public static int[] green = new int[] { R.color.green_50, R.color.green_100, R.color.green_200, R.color.green_300, R.color.green_400, R.color.green_500, R.color.green_600, R.color.green_700, R.color.green_800, R.color.green_900, R.color.green_999,
             R.color.green_a100, R.color.green_a200, R.color.green_a400, R.color.green_a700 };
 
     public static int[] teal = new int[] { R.color.teal_50, R.color.teal_100, R.color.teal_200, R.color.teal_300, R.color.teal_400, R.color.teal_500, R.color.teal_600, R.color.teal_700, R.color.teal_800, R.color.teal_900, R.color.teal_900,

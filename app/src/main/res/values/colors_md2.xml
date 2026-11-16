@@ -87,7 +87,8 @@
     <color name="deep_purple_999">#FF110933</color>
     <color name="indigo_999">#FF1A237E</color>
     <color name="pink_999">#FF33051e</color>
-
+    <color name="light_green_999">#FF0c1a07</color>
+    <color name="green_999">#FF040f05</color>
 
     <integer-array name="material_blue_grey">
         <item>@color/blue_grey_50</item>
