@@ -95,6 +95,7 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             ));
             defaultColorIDs.addAll(Arrays.asList(
                     ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK, ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT,
+                    ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK, ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT,
                     ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK, ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT
             ));
 
@@ -152,10 +153,16 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
                 v = new ClockColorValuesMaterialOrange(context, false);
                 break;
 
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK:
+                v = new ClockColorValuesMaterialPurple(context, true);
+                break;
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT:
+                v = new ClockColorValuesMaterialPurple(context, false);
+                break;
+
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK:
                 v = new ClockColorValuesMaterialCyan(context, true);
                 break;
-
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT:
                 v = new ClockColorValuesMaterialCyan(context, false);
                 break;
@@ -183,6 +190,8 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             case ClockColorValuesMonet.COLOR_ID_MONET_LIGHT: return context.getString(R.string.defaultColors_name_monet_light);
             case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK: return "Material (Orange) (Dark) (LABEL TODO)";
             case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT: return "Material (Orange) (Light) (LABEL TODO)";
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK: return "Material (Purple) (Dark) (LABEL TODO)";
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT: return "Material (Purple) (Light) (LABEL TODO)";
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK: return "Material (Cyan) (Dark) (LABEL TODO)";
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return "Material (Cyan) (Light) (LABEL TODO)";
             default: return colorsID;
