@@ -96,7 +96,8 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             defaultColorIDs.addAll(Arrays.asList(
                     ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK, ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT,
                     ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK, ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT,
-                    ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK, ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT
+                    ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK, ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT,
+                    ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK, ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT
             ));
 
             if (Build.VERSION.SDK_INT >= 31) {
@@ -153,6 +154,13 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
                 v = new ClockColorValuesMaterialOrange(context, false);
                 break;
 
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK:
+                v = new ClockColorValuesMaterialGreen(context, true);
+                break;
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT:
+                v = new ClockColorValuesMaterialGreen(context, false);
+                break;
+
             case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK:
                 v = new ClockColorValuesMaterialPurple(context, true);
                 break;
@@ -194,6 +202,8 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT: return "Material (Purple) (Light) (LABEL TODO)";
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK: return "Material (Cyan) (Dark) (LABEL TODO)";
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return "Material (Cyan) (Light) (LABEL TODO)";
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK: return "Material (Green) (Dark) (LABEL TODO)";
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT: return "Material (Green) (Light) (LABEL TODO)";
             default: return colorsID;
         }
     }
