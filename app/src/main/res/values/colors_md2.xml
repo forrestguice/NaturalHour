@@ -84,6 +84,10 @@
     <color name="blue_grey_800">#FF37474F</color>
     <color name="blue_grey_900">#FF263238</color>
     <color name="blue_grey_999">#FF151B1E</color>
+    <color name="deep_purple_999">#FF110933</color>
+    <color name="indigo_999">#FF1A237E</color>
+    <color name="pink_999">#FF33051e</color>
+
 
     <integer-array name="material_blue_grey">
         <item>@color/blue_grey_50</item>
@@ -336,6 +340,7 @@
     <color name="deep_purple_700">#FF512DA8</color>
     <color name="deep_purple_800">#FF4527A0</color>
     <color name="deep_purple_900">#FF311B92</color>
+
     <color name="deep_purple_a100">#FFB388FF</color>
     <color name="deep_purple_a200">#FF7C4DFF</color>
     <color name="deep_purple_a400">#FF651FFF</color>

@@ -121,7 +121,7 @@ public class MaterialPalette
     public static int[] blue_grey = new int[] { R.color.blue_grey_50, R.color.blue_grey_100, R.color.blue_grey_200, R.color.blue_grey_300, R.color.blue_grey_400, R.color.blue_grey_500, R.color.blue_grey_600, R.color.blue_grey_700, R.color.blue_grey_800, R.color.blue_grey_900, R.color.blue_grey_999,
             R.color.blue_grey_100, R.color.blue_grey_200, R.color.blue_grey_400, R.color.blue_grey_700 };
 
-    public static int[] pink = new int[] { R.color.pink_50, R.color.pink_100, R.color.pink_200, R.color.pink_300, R.color.pink_400, R.color.pink_500, R.color.pink_600, R.color.pink_700, R.color.pink_800, R.color.pink_900, R.color.pink_900,
+    public static int[] pink = new int[] { R.color.pink_50, R.color.pink_100, R.color.pink_200, R.color.pink_300, R.color.pink_400, R.color.pink_500, R.color.pink_600, R.color.pink_700, R.color.pink_800, R.color.pink_900, R.color.pink_999,
             R.color.pink_a100, R.color.pink_a200, R.color.pink_a400, R.color.pink_a700 };
 
     public static int[] red = new int[] { R.color.red_50, R.color.red_100, R.color.red_200, R.color.red_300, R.color.red_400, R.color.red_500, R.color.red_600, R.color.red_700, R.color.red_800, R.color.red_900, R.color.red_900,
@@ -163,7 +163,7 @@ public class MaterialPalette
     public static int[] indigo = new int[] { R.color.indigo_50, R.color.indigo_100, R.color.indigo_200, R.color.indigo_300, R.color.indigo_400, R.color.indigo_500, R.color.indigo_600, R.color.indigo_700, R.color.indigo_800, R.color.indigo_900, R.color.indigo_900,
             R.color.indigo_a100, R.color.indigo_a200, R.color.indigo_a400, R.color.indigo_a700 };
 
-    public static int[] deep_purple = new int[] { R.color.deep_purple_50, R.color.deep_purple_100, R.color.deep_purple_200, R.color.deep_purple_300, R.color.deep_purple_400, R.color.deep_purple_500, R.color.deep_purple_600, R.color.deep_purple_700, R.color.deep_purple_800, R.color.deep_purple_900, R.color.deep_purple_900,
+    public static int[] deep_purple = new int[] { R.color.deep_purple_50, R.color.deep_purple_100, R.color.deep_purple_200, R.color.deep_purple_300, R.color.deep_purple_400, R.color.deep_purple_500, R.color.deep_purple_600, R.color.deep_purple_700, R.color.deep_purple_800, R.color.deep_purple_900, R.color.deep_purple_999,
             R.color.deep_purple_a100, R.color.deep_purple_a200, R.color.deep_purple_a400, R.color.deep_purple_a700 };
 
     public static int[] purple = new int[] { R.color.purple_50, R.color.purple_100, R.color.purple_200, R.color.purple_300, R.color.purple_400, R.color.purple_500, R.color.purple_600, R.color.purple_700, R.color.purple_800, R.color.purple_900, R.color.purple_900,
