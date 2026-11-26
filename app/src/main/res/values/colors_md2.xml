@@ -84,11 +84,6 @@
     <color name="blue_grey_800">#FF37474F</color>
     <color name="blue_grey_900">#FF263238</color>
     <color name="blue_grey_999">#FF151B1E</color>
-    <color name="deep_purple_999">#FF110933</color>
-    <color name="indigo_999">#FF1A237E</color>
-    <color name="pink_999">#FF33051e</color>
-    <color name="light_green_999">#FF0c1a07</color>
-    <color name="green_999">#FF040f05</color>
 
     <integer-array name="material_blue_grey">
         <item>@color/blue_grey_50</item>
@@ -117,6 +112,7 @@
     <color name="cyan_700">#FF0097A7</color>
     <color name="cyan_800">#FF00838F</color>
     <color name="cyan_900">#FF006064</color>
+    <color name="cyan_999">#FF00181a</color>
     <color name="cyan_a100">#FF84FFFF</color>
     <color name="cyan_a200">#FF18FFFF</color>
     <color name="cyan_a400">#FF00E5FF</color>
@@ -133,6 +129,7 @@
         <item>@color/cyan_700</item>
         <item>@color/cyan_800</item>
         <item>@color/cyan_900</item>
+        <item>@color/cyan_999</item>
         <item>@color/cyan_a100</item>
         <item>@color/cyan_a200</item>
         <item>@color/cyan_a400</item>
@@ -149,6 +146,7 @@
     <color name="teal_700">#FF00796B</color>
     <color name="teal_800">#FF00695C</color>
     <color name="teal_900">#FF004D40</color>
+    <color name="teal_999">#FF001a16</color>
     <color name="teal_a100">#FFA7FFEB</color>
     <color name="teal_a200">#FF64FFDA</color>
     <color name="teal_a400">#FF1DE9B6</color>
@@ -165,6 +163,7 @@
         <item>@color/teal_700</item>
         <item>@color/teal_800</item>
         <item>@color/teal_900</item>
+        <item>@color/teal_999</item>
         <item>@color/teal_a100</item>
         <item>@color/teal_a200</item>
         <item>@color/teal_a400</item>
@@ -181,6 +180,7 @@
     <color name="orange_700">#FFF57C00</color>
     <color name="orange_800">#FFEF6C00</color>
     <color name="orange_900">#FFE65100</color>
+    <color name="orange_999">#FF331200</color>
     <color name="orange_a100">#FFFFD180</color>
     <color name="orange_a200">#FFFFAB40</color>
     <color name="orange_a400">#FFFF9100</color>
@@ -197,6 +197,7 @@
         <item>@color/orange_700</item>
         <item>@color/orange_800</item>
         <item>@color/orange_900</item>
+        <item>@color/orange_999</item>
         <item>@color/orange_a100</item>
         <item>@color/orange_a200</item>
         <item>@color/orange_a400</item>
@@ -213,6 +214,7 @@
     <color name="deep_orange_700">#FFE64A19</color>
     <color name="deep_orange_800">#FFD84315</color>
     <color name="deep_orange_900">#FFBF360C</color>
+    <color name="deep_orange_999">#FF330e04</color>
     <color name="deep_orange_a100">#FFFF9E80</color>
     <color name="deep_orange_a200">#FFFF6E40</color>
     <color name="deep_orange_a400">#FFFF3D00</color>
@@ -229,6 +231,7 @@
         <item>@color/deep_orange_700</item>
         <item>@color/deep_orange_800</item>
         <item>@color/deep_orange_900</item>
+        <item>@color/deep_orange_999</item>
         <item>@color/deep_orange_a100</item>
         <item>@color/deep_orange_a200</item>
         <item>@color/deep_orange_a400</item>
@@ -245,10 +248,12 @@
     <color name="pink_700">#FFC2185B</color>
     <color name="pink_800">#FFAD1457</color>
     <color name="pink_900">#FF880E4F</color>
+    <color name="pink_999">#FF33051e</color>
     <color name="pink_a100">#FFFF80AB</color>
     <color name="pink_a200">#FFFF4081</color>
     <color name="pink_a400">#FFF50057</color>
     <color name="pink_a700">#FFC51162</color>
+
 
     <integer-array name="material_pink">
         <item>@color/pink_50</item>
@@ -261,6 +266,7 @@
         <item>@color/pink_700</item>
         <item>@color/pink_800</item>
         <item>@color/pink_900</item>
+        <item>@color/pink_999</item>
         <item>@color/pink_a100</item>
         <item>@color/pink_a200</item>
         <item>@color/pink_a400</item>
@@ -277,6 +283,7 @@
     <color name="red_700">#FFD32F2F</color>
     <color name="red_800">#FFC62828</color>
     <color name="red_900">#FFB71C1C</color>
+    <color name="red_999">#FF330808</color>
     <color name="red_a100">#FFFF8A80</color>
     <color name="red_a200">#FFFF5252</color>
     <color name="red_a400">#FFFF1744</color>
@@ -293,6 +300,7 @@
         <item>@color/red_700</item>
         <item>@color/red_800</item>
         <item>@color/red_900</item>
+        <item>@color/red_999</item>
         <item>@color/red_a100</item>
         <item>@color/red_a200</item>
         <item>@color/red_a400</item>
@@ -309,6 +317,7 @@
     <color name="purple_700">#FF7B1FA2</color>
     <color name="purple_800">#FF6A1B9A</color>
     <color name="purple_900">#FF4A148C</color>
+    <color name="purple_999">#FF22093f</color>
     <color name="purple_a100">#FFEA80FC</color>
     <color name="purple_a200">#FFE040FB</color>
     <color name="purple_a400">#FFD500F9</color>
@@ -325,6 +334,7 @@
         <item>@color/purple_700</item>
         <item>@color/purple_800</item>
         <item>@color/purple_900</item>
+        <item>@color/purple_999</item>
         <item>@color/purple_a100</item>
         <item>@color/purple_a200</item>
         <item>@color/purple_a400</item>
@@ -341,7 +351,7 @@
     <color name="deep_purple_700">#FF512DA8</color>
     <color name="deep_purple_800">#FF4527A0</color>
     <color name="deep_purple_900">#FF311B92</color>
-
+    <color name="deep_purple_999">#FF110933</color>
     <color name="deep_purple_a100">#FFB388FF</color>
     <color name="deep_purple_a200">#FF7C4DFF</color>
     <color name="deep_purple_a400">#FF651FFF</color>
@@ -358,6 +368,7 @@
         <item>@color/deep_purple_700</item>
         <item>@color/deep_purple_800</item>
         <item>@color/deep_purple_900</item>
+        <item>@color/deep_purple_999</item>
         <item>@color/deep_purple_a100</item>
         <item>@color/deep_purple_a200</item>
         <item>@color/deep_purple_a400</item>
@@ -374,6 +385,7 @@
     <color name="green_700">#FF388E3C</color>
     <color name="green_800">#FF2E7D32</color>
     <color name="green_900">#FF1B5E20</color>
+    <color name="green_999">#FF040f05</color>
     <color name="green_a100">#FFB9F6CA</color>
     <color name="green_a200">#FF69F0AE</color>
     <color name="green_a400">#FF00E676</color>
@@ -390,6 +402,7 @@
         <item>@color/green_700</item>
         <item>@color/green_800</item>
         <item>@color/green_900</item>
+        <item>@color/green_999</item>
         <item>@color/green_a100</item>
         <item>@color/green_a200</item>
         <item>@color/green_a400</item>
@@ -406,6 +419,7 @@
     <color name="light_green_700">#FF689F38</color>
     <color name="light_green_800">#FF558B2F</color>
     <color name="light_green_900">#FF33691E</color>
+    <color name="light_green_999">#FF0c1a07</color>
     <color name="light_green_a100">#FFCCFF90</color>
     <color name="light_green_a200">#FFB2FF59</color>
     <color name="light_green_a400">#FF76FF03</color>
@@ -422,6 +436,7 @@
         <item>@color/light_green_700</item>
         <item>@color/light_green_800</item>
         <item>@color/light_green_900</item>
+        <item>@color/light_green_999</item>
         <item>@color/light_green_a100</item>
         <item>@color/light_green_a200</item>
         <item>@color/light_green_a400</item>
@@ -438,6 +453,7 @@
     <color name="lime_700">#FFAFB42B</color>
     <color name="lime_800">#FF9E9D24</color>
     <color name="lime_900">#FF827717</color>
+    <color name="lime_999">#FF262207</color>
     <color name="lime_a100">#FFF4FF81</color>
     <color name="lime_a200">#FFEEFF41</color>
     <color name="lime_a400">#FFC6FF00</color>
@@ -454,6 +470,7 @@
         <item>@color/lime_700</item>
         <item>@color/lime_800</item>
         <item>@color/lime_900</item>
+        <item>@color/lime_999</item>
         <item>@color/lime_a100</item>
         <item>@color/lime_a200</item>
         <item>@color/lime_a400</item>
@@ -471,6 +488,7 @@
     <color name="indigo_700">#FF303F9F</color>
     <color name="indigo_800">#FF283593</color>
     <color name="indigo_900">#FF1A237E</color>
+    <color name="indigo_999">#FF0c1140</color>
     <color name="indigo_a100">#FF8C9EFF</color>
     <color name="indigo_a200">#FF536DFE</color>
     <color name="indigo_a400">#FF3D5AFE</color>
@@ -487,6 +505,7 @@
         <item>@color/indigo_700</item>
         <item>@color/indigo_800</item>
         <item>@color/indigo_900</item>
+        <item>@color/indigo_999</item>
         <item>@color/indigo_a100</item>
         <item>@color/indigo_a200</item>
         <item>@color/indigo_a400</item>
@@ -503,6 +522,7 @@
     <color name="blue_700">#FF1976D2</color>
     <color name="blue_800">#FF1565C0</color>
     <color name="blue_900">#FF0D47A1</color>
+    <color name="blue_999">#FF041633</color>
     <color name="blue_a100">#FF82B1FF</color>
     <color name="blue_a200">#FF448AFF</color>
     <color name="blue_a400">#FF2979FF</color>
@@ -519,6 +539,7 @@
         <item>@color/blue_700</item>
         <item>@color/blue_800</item>
         <item>@color/blue_900</item>
+        <item>@color/blue_999</item>
         <item>@color/blue_a100</item>
         <item>@color/blue_a200</item>
         <item>@color/blue_a400</item>
@@ -535,6 +556,7 @@
     <color name="light_blue_700">#FF0288D1</color>
     <color name="light_blue_800">#FF0277BD</color>
     <color name="light_blue_900">#FF01579B</color>
+    <color name="light_blue_999">#FF001b33</color>
     <color name="light_blue_a100">#FF80D8FF</color>
     <color name="light_blue_a200">#FF40C4FF</color>
     <color name="light_blue_a400">#FF00B0FF</color>
@@ -551,6 +573,7 @@
         <item>@color/light_blue_700</item>
         <item>@color/light_blue_800</item>
         <item>@color/light_blue_900</item>
+        <item>@color/light_blue_999</item>
         <item>@color/light_blue_a100</item>
         <item>@color/light_blue_a200</item>
         <item>@color/light_blue_a400</item>
@@ -567,6 +590,7 @@
     <color name="yellow_700">#FFFBC02D</color>
     <color name="yellow_800">#FFF9A825</color>
     <color name="yellow_900">#FFF57F17</color>
+    <color name="yellow_999">#FF4d2807</color>
     <color name="yellow_a100">#FFFFFF8D</color>
     <color name="yellow_a200">#FFFFFF00</color>
     <color name="yellow_a400">#FFFFEA00</color>
@@ -583,6 +607,7 @@
         <item>@color/yellow_700</item>
         <item>@color/yellow_800</item>
         <item>@color/yellow_900</item>
+        <item>@color/yellow_999</item>
         <item>@color/yellow_a100</item>
         <item>@color/yellow_a200</item>
         <item>@color/yellow_a400</item>
@@ -599,6 +624,7 @@
     <color name="amber_700">#FFFFA000</color>
     <color name="amber_800">#FFFF8F00</color>
     <color name="amber_900">#FFFF6F00</color>
+    <color name="amber_999">#FF401c00</color>
     <color name="amber_a100">#FFFFE57F</color>
     <color name="amber_a200">#FFFFD740</color>
     <color name="amber_a400">#FFFFC400</color>
@@ -615,10 +641,57 @@
         <item>@color/amber_700</item>
         <item>@color/amber_800</item>
         <item>@color/amber_900</item>
+        <item>@color/amber_999</item>
         <item>@color/amber_a100</item>
         <item>@color/amber_a200</item>
         <item>@color/amber_a400</item>
         <item>@color/amber_a700</item>
+    </integer-array>
+
+    <integer-array name="material_900">
+        <item>@color/grey_900</item>
+        <item>@color/brown_900</item>
+        <item>@color/blue_grey_900</item>
+        <item>@color/blue_900</item>
+        <item>@color/light_blue_900</item>
+        <item>@color/cyan_900</item>
+        <item>@color/teal_900</item>
+        <item>@color/cyan_900</item>
+        <item>@color/green_900</item>
+        <item>@color/light_green_900</item>
+        <item>@color/lime_900</item>
+        <item>@color/yellow_900</item>
+        <item>@color/amber_900</item>
+        <item>@color/orange_900</item>
+        <item>@color/deep_orange_900</item>
+        <item>@color/red_900</item>
+        <item>@color/pink_900</item>
+        <item>@color/purple_900</item>
+        <item>@color/deep_purple_900</item>
+        <item>@color/indigo_900</item>
+    </integer-array>
+
+    <integer-array name="material_999">
+        <item>@color/grey_999</item>
+        <item>@color/brown_999</item>
+        <item>@color/blue_grey_999</item>
+        <item>@color/blue_999</item>
+        <item>@color/light_blue_999</item>
+        <item>@color/cyan_999</item>
+        <item>@color/teal_999</item>
+        <item>@color/cyan_999</item>
+        <item>@color/green_999</item>
+        <item>@color/light_green_999</item>
+        <item>@color/lime_999</item>
+        <item>@color/yellow_999</item>
+        <item>@color/amber_999</item>
+        <item>@color/orange_999</item>
+        <item>@color/deep_orange_999</item>
+        <item>@color/red_999</item>
+        <item>@color/pink_999</item>
+        <item>@color/purple_999</item>
+        <item>@color/deep_purple_999</item>
+        <item>@color/indigo_999</item>
     </integer-array>
 
 </resources>
