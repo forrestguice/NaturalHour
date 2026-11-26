@@ -64,7 +64,7 @@ public class ClockColorValuesMaterialPurple extends ClockColorValues
         return new int[] {
                 p.n1(s999), p.n1(s900), p.n1(s900), p.n1(s900),                // background, background (alt), plate, face
                 p.a1(s200), p.a1(s200), p.a2(a100), p.a2(a200),                // frame, center, minutes_hand, seconds_hand
-                p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a200), p.a2(a400),    // label0, label1, label2, label3, label4
+                p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a100), p.a2(a400),    // label0, label1, label2, label3, label4
                 p.a1(a200), p.a1(a200), p.a1(s200),                            // seconds_start, seconds_major, seconds_minor
                 p.n1(s700), p.a2(a100), p.a2(s200), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
                 p.n1(s999), p.a2(s300), p.a2(s500), p.n2(s999),                // night-hour, night-hour label, night-hour border, night (face)

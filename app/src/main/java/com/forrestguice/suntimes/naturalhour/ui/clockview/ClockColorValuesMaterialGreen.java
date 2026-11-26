@@ -63,7 +63,7 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
     {
         MaterialPalette p = darkPalette;
         return new int[] {
-                p.n1(s999), p.n2(s900), p.n2(s999), p.n1(s800),                // background, background (alt), plate, face
+                p.n2(s999), p.n2(s900), p.n1(s900), p.n1(s800),                // background, background (alt), plate, face
                 p.a1(s200), p.a1(s200), p.a2(a100), p.a2(a200),                // frame, center, minutes_hand, seconds_hand
                 p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a200), p.a2(a400),    // label0, label1, label2, label3, label4
                 p.a1(a200), p.a1(a200), p.a1(s200),                            // seconds_start, seconds_major, seconds_minor
