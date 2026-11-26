@@ -27,6 +27,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.forrestguice.suntimes.naturalhour.R;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialCyan;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialGreen;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialIndigo;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialOrange;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialPurple;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMonet;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesSky;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesSun;
 import com.forrestguice.suntimes.naturalhour.ui.colors.ColorValues;
 import com.forrestguice.suntimes.naturalhour.ui.colors.ColorValuesCollection;
 

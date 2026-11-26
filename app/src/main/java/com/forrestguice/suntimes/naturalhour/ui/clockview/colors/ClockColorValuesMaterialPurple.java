@@ -17,16 +17,16 @@
     along with Natural Hour.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-package com.forrestguice.suntimes.naturalhour.ui.clockview;
+package com.forrestguice.suntimes.naturalhour.ui.clockview.colors;
 
 import android.content.Context;
 
+import com.forrestguice.suntimes.naturalhour.ui.clockview.ClockColorValues;
 import com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette;
 
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a400;
-import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a700;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s300;
@@ -39,12 +39,12 @@ import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Sh
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s900;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s999;
 
-public class ClockColorValuesMaterialGreen extends ClockColorValues
+public class ClockColorValuesMaterialPurple extends ClockColorValues
 {
-    public static final String COLOR_ID_MATERIAL_GREEN_DARK = "material_green_dark";
-    public static final String COLOR_ID_MATERIAL_GREEN_LIGHT = "material_green_light";
+    public static final String COLOR_ID_MATERIAL_PURPLE_DARK = "material_purple_dark";
+    public static final String COLOR_ID_MATERIAL_PURPLE_LIGHT = "material_purple_light";
 
-    public ClockColorValuesMaterialGreen(Context context, boolean fallbackDarkTheme) {
+    public ClockColorValuesMaterialPurple(Context context, boolean fallbackDarkTheme) {
         super(context, fallbackDarkTheme);
     }
 
@@ -54,8 +54,8 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
     }
 
     protected static MaterialPalette darkPalette = new MaterialPalette(
-            MaterialPalette.Color.green, MaterialPalette.Color.light_green,
-            MaterialPalette.Color.light_green, MaterialPalette.Color.light_green, MaterialPalette.Color.light_green
+            MaterialPalette.Color.pink, MaterialPalette.Color.deep_purple,
+            MaterialPalette.Color.pink, MaterialPalette.Color.pink, MaterialPalette.Color.pink
     );
 
     @Override
@@ -63,19 +63,19 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
     {
         MaterialPalette p = darkPalette;
         return new int[] {
-                p.n2(s999), p.n2(s900), p.n1(s900), p.n1(s800),                // background, background (alt), plate, face
+                p.n1(s999), p.n1(s900), p.n1(s900), p.n1(s900),                // background, background (alt), plate, face
                 p.a1(s200), p.a1(s200), p.a2(a100), p.a2(a200),                // frame, center, minutes_hand, seconds_hand
-                p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a200), p.a2(a400),    // label0, label1, label2, label3, label4
+                p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a100), p.a2(a400),    // label0, label1, label2, label3, label4
                 p.a1(a200), p.a1(a200), p.a1(s200),                            // seconds_start, seconds_major, seconds_minor
                 p.n1(s700), p.a2(a100), p.a2(s200), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
-                p.n1(s900), p.a2(s300), p.a2(s500), p.n2(s999),                // night-hour, night-hour label, night-hour border, night (face)
+                p.n1(s999), p.a2(s300), p.a2(s500), p.n2(s999),                // night-hour, night-hour label, night-hour border, night (face)
                 p.n2(s400), p.n2(s500), p.a3(s900), p.a3(s800), p.a3(s700)     // am, pm, astro, nautical, civil
         };
     }
 
     protected static MaterialPalette lightPalette = new MaterialPalette(
-            MaterialPalette.Color.green, MaterialPalette.Color.light_green,
-            MaterialPalette.Color.green, MaterialPalette.Color.green, MaterialPalette.Color.green
+            MaterialPalette.Color.blue_grey, MaterialPalette.Color.deep_purple,
+            MaterialPalette.Color.pink, MaterialPalette.Color.pink, MaterialPalette.Color.pink
     );
 
     @Override
@@ -83,11 +83,11 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
         MaterialPalette p = lightPalette;
         return new int[] {
                 p.n2(s100), p.n1(s200), p.n2(s50),  p.n1(s50),                 // background, background (alt), plate, face
-                p.a1(s600), p.a2(s200), p.a1(a700), p.a1(a700),                // frame, center, minutes_hand, seconds_hand
-                p.a2(s500), p.a2(a700), p.a2(a700), p.a2(s600), p.a2(s700),    // label0, label1, label2, label3, label4
-                p.a1(a700), p.a1(a700), p.a1(a700),                            // seconds_start, seconds_major, seconds_minor
-                p.n2(s50),  p.a2(a700), p.a2(s500), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
-                p.n2(s200), p.a2(a700), p.a2(s600), p.n2(s100),                // night-hour, night-hour label, night-hour border, night (face)
+                p.a1(s600), p.a2(s200), p.a1(a400), p.a1(a400),                // frame, center, minutes_hand, seconds_hand
+                p.a2(a400), p.a2(a400), p.a2(a400), p.a2(a400), p.a2(a400),    // label0, label1, label2, label3, label4
+                p.a1(a200), p.a1(a400), p.a1(s600),                            // seconds_start, seconds_major, seconds_minor
+                p.n1(s50),  p.a2(a200), p.a2(s500), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
+                p.n2(s200), p.a2(a400), p.a2(s600), p.n2(s100),                // night-hour, night-hour label, night-hour border, night (face)
                 p.n1(s50),  p.n2(s50),  p.a3(s300), p.a3(s200), p.a3(s100)     // am, pm, astro, nautical, civil
         };
     }

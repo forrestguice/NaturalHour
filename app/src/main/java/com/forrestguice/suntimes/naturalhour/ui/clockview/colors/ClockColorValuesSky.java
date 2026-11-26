@@ -17,9 +17,11 @@
     along with Natural Hour.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-package com.forrestguice.suntimes.naturalhour.ui.clockview;
+package com.forrestguice.suntimes.naturalhour.ui.clockview.colors;
 
 import android.content.Context;
+
+import com.forrestguice.suntimes.naturalhour.ui.clockview.ClockColorValues;
 
 /**
  * ColorValues

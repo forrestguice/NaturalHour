@@ -17,16 +17,16 @@
     along with Natural Hour.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-package com.forrestguice.suntimes.naturalhour.ui.clockview;
+package com.forrestguice.suntimes.naturalhour.ui.clockview.colors;
 
 import android.content.Context;
 
+import com.forrestguice.suntimes.naturalhour.ui.clockview.ClockColorValues;
 import com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette;
 
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a400;
-import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a700;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s300;
