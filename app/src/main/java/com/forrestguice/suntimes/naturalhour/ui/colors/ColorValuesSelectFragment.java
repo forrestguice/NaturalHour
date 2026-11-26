@@ -44,6 +44,8 @@ import com.forrestguice.suntimes.naturalhour.ui.ThrottledClickListener;
 import com.forrestguice.suntimes.naturalhour.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class ColorValuesSelectFragment extends ColorValuesFragment
@@ -306,7 +308,9 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     protected ArrayAdapter<ColorValuesItem> initAdapter(Context context)
     {
         ColorValuesItem[] items = (colorCollection == null ? new ColorValuesItem[0] : ColorValuesItem.createItems(context, colorCollection, previewKeys()));
-        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors, items);
+        ArrayList<ColorValuesItem> itemList = new ArrayList<>(Arrays.asList(items));
+        Collections.sort(itemList);
+        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors, itemList); 
     }
 
     public void setPreviewKeys(String... keys) {
@@ -466,7 +470,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     /**
      * ColorValuesItem
      */
-    public static class ColorValuesItem
+    public static class ColorValuesItem implements Comparable<ColorValuesItem>
     {
         public String displayString;
         public String colorsID;
@@ -521,6 +525,11 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             } else {
                 return collection.getColors(context, colorsID, ContextCompat.getColor(context, R.color.transparent), previewKeys);
             }
+        }
+
+        @Override
+        public int compareTo(ColorValuesItem other) {
+            return displayString.compareTo(other.displayString);
         }
     }
 
