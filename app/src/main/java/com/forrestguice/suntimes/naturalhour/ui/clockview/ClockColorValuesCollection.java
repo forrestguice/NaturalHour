@@ -94,6 +94,7 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
                     ClockColorValuesSun.COLOR_ID_SUN
             ));
             defaultColorIDs.addAll(Arrays.asList(
+                    ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK, ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT,
                     ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK, ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT,
                     ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK, ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT,
                     ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK, ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT,
@@ -145,6 +146,13 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
                 break;
             case ClockColorValuesMonet.COLOR_ID_MONET_LIGHT:
                 v = new ClockColorValuesMonet(context, false);
+                break;
+
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK:
+                v = new ClockColorValuesMaterialIndigo(context, true);
+                break;
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT:
+                v = new ClockColorValuesMaterialIndigo(context, false);
                 break;
 
             case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK:
@@ -204,6 +212,8 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return "Material (Cyan) (Light) (LABEL TODO)";
             case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK: return "Material (Green) (Dark) (LABEL TODO)";
             case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT: return "Material (Green) (Light) (LABEL TODO)";
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK: return "Dark (Indigo)";
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT: return "Light (Indigo)";
             default: return colorsID;
         }
     }
