@@ -310,7 +310,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
         ColorValuesItem[] items = (colorCollection == null ? new ColorValuesItem[0] : ColorValuesItem.createItems(context, colorCollection, previewKeys()));
         ArrayList<ColorValuesItem> itemList = new ArrayList<>(Arrays.asList(items));
         Collections.sort(itemList);
-        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors, itemList); 
+        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors1, itemList);
     }
 
     public void setPreviewKeys(String... keys) {
@@ -590,16 +590,16 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
 
         @Override
         public View getDropDownView(int position, View convertView, @NonNull ViewGroup parent) {
-            return getItemView(position, convertView, parent, dropDownResourceID);
+            return getItemView(position, convertView, parent, dropDownResourceID, true);
         }
 
         @Override
         @NonNull
         public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-            return getItemView(position, convertView, parent, resourceID);
+            return getItemView(position, convertView, parent, resourceID, false);
         }
 
-        private View getItemView(int position, View convertView, @NonNull ViewGroup parent, int resID)
+        private View getItemView(int position, View convertView, @NonNull ViewGroup parent, int resID, boolean isDropdown)
         {
             View view = convertView;
             if (view == null) {
@@ -619,7 +619,11 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             }
 
             int[] previewColors = item.previewColors;
-            View[] previews = new View[] { view.findViewById(R.id.colorPreview0), view.findViewById(R.id.colorPreview1), view.findViewById(R.id.colorPreview2), view.findViewById(R.id.colorPreview3) };
+            View[] previews = new View[] {
+                    view.findViewById(R.id.colorPreview0), view.findViewById(R.id.colorPreview1),
+                    view.findViewById(R.id.colorPreview2), view.findViewById(R.id.colorPreview3),
+                    view.findViewById(R.id.colorPreview4), view.findViewById(R.id.colorPreview5),
+                    view.findViewById(R.id.colorPreview6) };
             if (previews[0] != null && previewColors != null && previewColors.length > 0)
             {
                 for (int i=0; i<previews.length; i++)
