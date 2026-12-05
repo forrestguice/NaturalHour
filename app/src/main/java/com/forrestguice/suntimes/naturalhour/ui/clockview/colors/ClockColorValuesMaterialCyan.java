@@ -27,6 +27,7 @@ import com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a400;
+import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.a700;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s100;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s200;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s300;
@@ -83,9 +84,9 @@ public class ClockColorValuesMaterialCyan extends ClockColorValues
         MaterialPalette p = lightPalette;
         return new int[] {
                 p.n2(s100), p.n1(s200), p.n2(s50),  p.n1(s50),                 // background, background (alt), plate, face
-                p.a1(s600), p.a2(s200), p.a1(a400), p.a1(a400),                // frame, center, minutes_hand, seconds_hand
-                p.a2(s700), p.a2(s700), p.a2(s700), p.a2(s700), p.a2(s700),    // label0, label1, label2, label3, label4
-                p.a1(a200), p.a1(a200), p.a1(s400),                            // seconds_start, seconds_major, seconds_minor
+                p.a1(s700), p.a2(s200), p.a1(a400), p.a1(a400),                // frame, center, minutes_hand, seconds_hand
+                p.a2(s800), p.a2(s800), p.a2(s700), p.a2(s700), p.a2(s700),    // label0, label1, label2, label3, label4
+                p.a1(s400), p.a1(a700), p.a1(s700),                            // seconds_start, seconds_major, seconds_minors
                 p.n1(s50),  p.a2(a400), p.a2(s500), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
                 p.n2(s200), p.a2(s700), p.a2(s600), p.n2(s100),                // night-hour, night-hour label, night-hour border, night (face)
                 p.n1(s50),  p.n2(s50),  p.a3(s300), p.a3(s200), p.a3(s100)     // am, pm, astro, nautical, civil

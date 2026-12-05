@@ -56,7 +56,7 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
 
     protected static MaterialPalette darkPalette = new MaterialPalette(
             MaterialPalette.Color.green, MaterialPalette.Color.light_green,
-            MaterialPalette.Color.light_green, MaterialPalette.Color.light_green, MaterialPalette.Color.light_green
+            MaterialPalette.Color.light_green, MaterialPalette.Color.light_green, MaterialPalette.Color.green
     );
 
     @Override
@@ -64,13 +64,13 @@ public class ClockColorValuesMaterialGreen extends ClockColorValues
     {
         MaterialPalette p = darkPalette;
         return new int[] {
-                p.n2(s999), p.n2(s900), p.n1(s900), p.n1(s800),                // background, background (alt), plate, face
+                p.n2(s999), p.n2(s900), p.n2(s900), p.n1(s800),                // background, background (alt), plate, face
                 p.a1(s200), p.a1(s200), p.a2(a100), p.a2(a200),                // frame, center, minutes_hand, seconds_hand
                 p.a2(a200), p.a2(a100), p.a2(a100), p.a2(a200), p.a2(a400),    // label0, label1, label2, label3, label4
                 p.a1(a200), p.a1(a200), p.a1(s200),                            // seconds_start, seconds_major, seconds_minor
                 p.n1(s700), p.a2(a100), p.a2(s200), p.n2(s900),                // day-hour, day-hour label, day-hour border, day (face)
                 p.n1(s900), p.a2(s300), p.a2(s500), p.n2(s999),                // night-hour, night-hour label, night-hour border, night (face)
-                p.n2(s400), p.n2(s500), p.a3(s900), p.a3(s800), p.a3(s700)     // am, pm, astro, nautical, civil
+                p.n2(s400), p.n2(s500), p.a3(s900), p.a3(s700), p.a3(s500)     // am, pm, astro, nautical, civil
         };
     }
 

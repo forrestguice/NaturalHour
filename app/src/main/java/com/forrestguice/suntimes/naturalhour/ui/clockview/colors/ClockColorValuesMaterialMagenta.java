@@ -82,7 +82,7 @@ public class ClockColorValuesMaterialMagenta extends ClockColorValues
     public int[] getColorsResLight() {
         MaterialPalette p = lightPalette;
         return new int[] {
-                p.n2(s100), p.n1(s200), p.n2(s50),  p.n1(s50),                 // background, background (alt), plate, face
+                p.n2(s100), p.a1(s100), p.n2(s50),  p.n1(s50),                 // background, background (alt), plate, face
                 p.a1(s600), p.a2(s200), p.a1(a400), p.a1(a400),                // frame, center, minutes_hand, seconds_hand
                 p.a2(a400), p.a2(a400), p.a2(a400), p.a2(a400), p.a2(a400),    // label0, label1, label2, label3, label4
                 p.a1(a200), p.a1(a400), p.a1(s600),                            // seconds_start, seconds_major, seconds_minor
