@@ -42,6 +42,7 @@ import com.forrestguice.suntimes.naturalhour.ui.DisplayStrings;
 import com.forrestguice.suntimes.naturalhour.ui.IntListPreference;
 import com.forrestguice.suntimes.naturalhour.ui.NaturalHourFragment;
 import com.forrestguice.suntimes.naturalhour.ui.Toast;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.ClockColorValues;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.ClockColorValuesCollection;
 import com.forrestguice.suntimes.naturalhour.ui.colors.ColorValues;
 import com.forrestguice.suntimes.naturalhour.ui.colors.ColorValuesCollection;
@@ -103,6 +104,10 @@ public class SettingsActivity extends AppCompatActivity
         public static final String KEY_COLORS_LIGHT = "colors_light";
         public static final String KEY_COLORS_DARK = "colors_dark";
 
+        public static final String[] COLOR_PREVIEW_KEYS = new String[] {
+                ClockColorValues.COLOR_BACKGROUND, ClockColorValues.COLOR_PLATE, ClockColorValues.COLOR_FRAME, ClockColorValues.COLOR_HAND, ClockColorValues.COLOR_FACE_AM, ClockColorValues.COLOR_FACE_PM, ClockColorValues.COLOR_FACE_NIGHT
+        };
+
         @Override
         public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
@@ -125,6 +130,7 @@ public class SettingsActivity extends AppCompatActivity
                 if (lightColorsPref != null) {
                     lightColorsPref.setAppWidgetID(0);
                     lightColorsPref.setCollection(context, new ClockColorValuesCollection<ColorValues>(context));
+                    lightColorsPref.setPreviewKeys(COLOR_PREVIEW_KEYS);
                     lightColorsPref.initPreferenceOnClickListener(this, REQUEST_PICKCOLORS_LIGHT);
                 }
 
@@ -132,6 +138,7 @@ public class SettingsActivity extends AppCompatActivity
                 if (darkColorsPref != null) {
                     darkColorsPref.setAppWidgetID(-1);
                     darkColorsPref.setCollection(context, new ClockColorValuesCollection<ColorValues>(context));
+                    darkColorsPref.setPreviewKeys(COLOR_PREVIEW_KEYS);
                     darkColorsPref.initPreferenceOnClickListener(this, REQUEST_PICKCOLORS_DARK);
                 }
             }

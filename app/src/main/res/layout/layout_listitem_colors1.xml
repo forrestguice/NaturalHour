@@ -24,7 +24,7 @@
             android:layout_width="match_parent" android:layout_height="match_parent"
             app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
-            android:layout_margin="10dp"
+            android:layout_margin="4dp"
             android:background="@color/orange_500" />
 
         <View
@@ -32,30 +32,30 @@
             android:layout_width="match_parent" android:layout_height="match_parent"
             app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
-            android:layout_margin="14dp"
+            android:layout_margin="8dp"
             android:background="@color/purple_500" />
 
         <GridLayout
             android:rowCount="2" android:columnCount="2"
-            android:layout_width="12dp" android:layout_height="12dp"
+            android:layout_width="24dp" android:layout_height="24dp"
             app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
 
             <View
                 android:id="@+id/colorPreview4"
-                android:layout_width="6dp" android:layout_height="6dp"
+                android:layout_width="12dp" android:layout_height="12dp"
                 android:layout_margin="0dp"
                 android:background="@color/green_500" />
 
             <View
                 android:id="@+id/colorPreview5"
-                android:layout_width="6dp" android:layout_height="6dp"
+                android:layout_width="12dp" android:layout_height="12dp"
                 android:layout_margin="0dp"
                 android:background="@color/yellow_500" />
 
             <View
                 android:id="@+id/colorPreview6"
-                android:layout_width="12dp" android:layout_height="6dp"
+                android:layout_width="24dp" android:layout_height="12dp"
                 android:layout_margin="0dp"
                 android:layout_columnSpan="2"
                 android:background="@color/pink_500" />
@@ -64,7 +64,7 @@
 
         <View
             android:id="@+id/colorPreview3"
-            android:layout_width="4dp" android:layout_height="4dp"
+            android:layout_width="12dp" android:layout_height="12dp"
             app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
             android:background="@color/blue_500" />

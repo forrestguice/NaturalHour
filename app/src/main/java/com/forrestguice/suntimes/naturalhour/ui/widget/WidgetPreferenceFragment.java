@@ -153,6 +153,7 @@ public class WidgetPreferenceFragment extends PreferenceFragmentCompat
                 colorsPref.setAppWidgetID(appWidgetId);
                 colorsPref.setCollection(context, new ClockColorValuesCollection<ColorValues>(context));
                 colorsPref.initPreferenceOnClickListener(this, REQUEST_PICKCOLORS);
+                colorsPref.setPreviewKeys(SettingsActivity.NaturalHourPreferenceFragment.COLOR_PREVIEW_KEYS);
             }
         }
     }

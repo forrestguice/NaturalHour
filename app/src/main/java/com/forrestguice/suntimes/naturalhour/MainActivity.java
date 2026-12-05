@@ -164,7 +164,7 @@ public class MainActivity extends AppCompatActivity
 
         sheetDialog = new ColorValuesSheetFragment();
         sheetDialog.setAppWidgetID(getResources().getBoolean(R.bool.is_nightmode) ? -1 : 0);
-        sheetDialog.setPreviewKeys(ClockColorValues.COLOR_BACKGROUND, ClockColorValues.COLOR_PLATE, ClockColorValues.COLOR_FRAME, ClockColorValues.COLOR_HAND, ClockColorValues.COLOR_FACE_AM, ClockColorValues.COLOR_FACE_PM, ClockColorValues.COLOR_FACE_NIGHT );
+        sheetDialog.setPreviewKeys(SettingsActivity.NaturalHourPreferenceFragment.COLOR_PREVIEW_KEYS);
 
         ColorValuesEditFragment.ColorValuesEditViewModel editViewModel = new androidx.lifecycle.ViewModelProvider(MainActivity.this).get(ColorValuesEditFragment.ColorValuesEditViewModel.class);
         editViewModel.setShowAlpha(true);
