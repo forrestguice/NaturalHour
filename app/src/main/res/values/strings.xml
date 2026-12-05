@@ -489,10 +489,26 @@
     <string name="defaultColors_name">Default</string>
     <string name="defaultColors_name_dark">Dark</string>
     <string name="defaultColors_name_light">Light</string>
-    <string name="defaultColors_name_az">Sun (Dark)</string>
-    <string name="defaultColors_name_sky">Sky</string>
-    <string name="defaultColors_name_monet_dark">Material You (Dark)</string>
-    <string name="defaultColors_name_monet_light">Material You (Light)</string>
+    <string name="defaultColors_name_az">Dark (Sun)</string>
+    <string name="defaultColors_name_blue_dark">Dark (Blue)</string>
+
+    <string name="defaultColors_name_monet_dark">Dark (Material You)</string>
+    <string name="defaultColors_name_monet_light">Light (Material You)</string>
+
+    <string name="defaultColors_name_orange_dark">Dark (Orange)</string>
+    <string name="defaultColors_name_orange_light">Light (Orange)</string>
+
+    <string name="defaultColors_name_green_dark">Dark (Green)</string>
+    <string name="defaultColors_name_green_light">Light (Green)</string>
+
+    <string name="defaultColors_name_cyan_dark">Dark (Cyan)</string>
+    <string name="defaultColors_name_cyan_light">Light (Cyan)</string>
+
+    <string name="defaultColors_name_purple_dark">Dark (Purple)</string>
+    <string name="defaultColors_name_purple_light">Light (Purple)</string>
+
+    <string name="defaultColors_name_indigo_dark">Dark (Indigo)</string>
+    <string name="defaultColors_name_indigo_light">Light (Indigo)</string>
 
     <string name="suggest_colorid">Custom</string>       <!-- edittext hint -->
     <string name="hint_colorid">ID</string>              <!-- edittext hint -->

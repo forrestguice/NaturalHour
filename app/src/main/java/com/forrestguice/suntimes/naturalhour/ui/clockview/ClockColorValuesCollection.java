@@ -209,19 +209,19 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             case ClockColorValues.COLOR_ID_DARK: return context.getString(R.string.defaultColors_name_dark);
             case ClockColorValues.COLOR_ID_LIGHT: return context.getString(R.string.defaultColors_name_light);
             case ClockColorValuesSun.COLOR_ID_SUN: return context.getString(R.string.defaultColors_name_az);
-            case ClockColorValuesSky.COLOR_ID_SKY: return context.getString(R.string.defaultColors_name_sky);
+            case ClockColorValuesSky.COLOR_ID_SKY: return context.getString(R.string.defaultColors_name_blue_dark);
             case ClockColorValuesMonet.COLOR_ID_MONET_DARK: return context.getString(R.string.defaultColors_name_monet_dark);
             case ClockColorValuesMonet.COLOR_ID_MONET_LIGHT: return context.getString(R.string.defaultColors_name_monet_light);
-            case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK: return "Material (Orange) (Dark) (LABEL TODO)";
-            case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT: return "Material (Orange) (Light) (LABEL TODO)";
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK: return "Material (Purple) (Dark) (LABEL TODO)";
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT: return "Material (Purple) (Light) (LABEL TODO)";
-            case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK: return "Material (Cyan) (Dark) (LABEL TODO)";
-            case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return "Material (Cyan) (Light) (LABEL TODO)";
-            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK: return "Material (Green) (Dark) (LABEL TODO)";
-            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT: return "Material (Green) (Light) (LABEL TODO)";
-            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK: return "Dark (Indigo)";
-            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT: return "Light (Indigo)";
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK: return context.getString(R.string.defaultColors_name_indigo_dark);
+            case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT: return context.getString(R.string.defaultColors_name_indigo_light);
+            case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK: return context.getString(R.string.defaultColors_name_orange_dark);
+            case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT: return context.getString(R.string.defaultColors_name_orange_light);
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK: return context.getString(R.string.defaultColors_name_purple_dark);
+            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT: return context.getString(R.string.defaultColors_name_purple_light);
+            case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK: return context.getString(R.string.defaultColors_name_cyan_dark);
+            case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return context.getString(R.string.defaultColors_name_cyan_light);
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK: return context.getString(R.string.defaultColors_name_green_dark);
+            case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT: return context.getString(R.string.defaultColors_name_green_light);
             default: return colorsID;
         }
     }
