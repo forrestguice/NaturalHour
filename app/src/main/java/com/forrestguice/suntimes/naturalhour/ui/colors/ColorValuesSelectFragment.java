@@ -310,7 +310,17 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
         ColorValuesItem[] items = (colorCollection == null ? new ColorValuesItem[0] : ColorValuesItem.createItems(context, colorCollection, previewKeys()));
         ArrayList<ColorValuesItem> itemList = new ArrayList<>(Arrays.asList(items));
         Collections.sort(itemList);
-        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors1, itemList);
+        ColorValuesArrayAdapter adapter = new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors1, itemList);
+        adapter.setShowPreview(false, showPreview(false));
+        adapter.setShowPreview(true, showPreview(true));
+        return adapter;
+    }
+
+    public void setShowPreview(boolean dropdown, boolean value) {
+        getArguments().putBoolean("showPreview" + (dropdown ? "_dropdown" : ""), value);
+    }
+    public boolean showPreview(boolean dropdown) {
+        return getArguments().getBoolean("showPreview" + (dropdown ? "_dropdown" : ""), dropdown);
     }
 
     public void setPreviewKeys(String... keys) {
@@ -540,6 +550,8 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     {
         private int resourceID, dropDownResourceID;
         private ColorValuesItem selectedItem;
+        private boolean showPreview_normal = false;
+        private boolean showPreview_dropdown = true;
 
         public ColorValuesArrayAdapter(@NonNull Context context, int resource) {
             super(context, resource);
@@ -582,6 +594,16 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             return items;
         }
 
+        public void setShowPreview(boolean dropdown, boolean value)
+        {
+            if (dropdown) {
+                showPreview_dropdown = value;
+            } else showPreview_normal = value;
+        }
+        public boolean showPreview(boolean dropdown) {
+            return (dropdown ? showPreview_dropdown : showPreview_normal);
+        }
+
         @Override
         public void setDropDownViewResource(int resID) {
             super.setDropDownViewResource(resID);
@@ -619,12 +641,15 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             }
 
             int[] previewColors = item.previewColors;
+            View previewLayout = view.findViewById(R.id.layout_colorPreview);
             View[] previews = new View[] {
                     view.findViewById(R.id.colorPreview0), view.findViewById(R.id.colorPreview1),
                     view.findViewById(R.id.colorPreview2), view.findViewById(R.id.colorPreview3),
                     view.findViewById(R.id.colorPreview4), view.findViewById(R.id.colorPreview5),
                     view.findViewById(R.id.colorPreview6) };
-            if (previews[0] != null && previewColors != null && previewColors.length > 0)
+
+            boolean showPreview = (isDropdown ? showPreview_dropdown : showPreview_normal);
+            if (showPreview && previews[0] != null && previewColors != null && previewColors.length > 0)
             {
                 for (int i=0; i<previews.length; i++)
                 {
@@ -639,6 +664,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
                         }
                     }
                 }
+                previewLayout.setVisibility(View.VISIBLE);
 
             } else {
                 for (View v : previews) {
@@ -646,6 +672,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
                         v.setVisibility(View.GONE);
                     }
                 }
+                previewLayout.setVisibility(View.GONE);
             }
 
             /*if (selectedItem != null && item.colorsID.equals(selectedItem.colorsID)) {

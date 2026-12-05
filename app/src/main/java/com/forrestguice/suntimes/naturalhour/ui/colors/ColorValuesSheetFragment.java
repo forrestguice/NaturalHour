@@ -110,6 +110,8 @@ public class ColorValuesSheetFragment extends ColorValuesFragment
             listDialog.setShowBack(getShowBack());
             listDialog.setShowMenu(getShowMenu());
             listDialog.setPreviewKeys(previewKeys());
+            listDialog.setShowPreview(false, showPreview(false));
+            listDialog.setShowPreview(true, showPreview(true));
 
             FragmentTransaction transaction = fragments.beginTransaction();
             transaction.add(R.id.layout_color_sheet, listDialog, DIALOG_LIST);
@@ -211,6 +213,13 @@ public class ColorValuesSheetFragment extends ColorValuesFragment
             }
         }
         updateViews();
+    }
+
+    public void setShowPreview(boolean dropdown, boolean value) {
+        getArguments().putBoolean("showPreview" + (dropdown ? "_dropdown" : ""), value);
+    }
+    public boolean showPreview(boolean dropdown) {
+        return getArguments().getBoolean("showPreview" + (dropdown ? "_dropdown" : ""), dropdown);
     }
 
     public void setPreviewKeys(String... keys) {
