@@ -39,12 +39,12 @@ import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Sh
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s900;
 import static com.forrestguice.suntimes.naturalhour.ui.colors.MaterialPalette.Shade.s999;
 
-public class ClockColorValuesMaterialPurple extends ClockColorValues
+public class ClockColorValuesMaterialMagenta extends ClockColorValues
 {
-    public static final String COLOR_ID_MATERIAL_PURPLE_DARK = "material_purple_dark";
-    public static final String COLOR_ID_MATERIAL_PURPLE_LIGHT = "material_purple_light";
+    public static final String COLOR_ID_MATERIAL_MAGENTA_DARK = "material_magenta_dark";
+    public static final String COLOR_ID_MATERIAL_MAGENTA_LIGHT = "material_magenta_light";
 
-    public ClockColorValuesMaterialPurple(Context context, boolean fallbackDarkTheme) {
+    public ClockColorValuesMaterialMagenta(Context context, boolean fallbackDarkTheme) {
         super(context, fallbackDarkTheme);
     }
 

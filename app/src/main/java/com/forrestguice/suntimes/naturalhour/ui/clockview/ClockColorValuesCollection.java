@@ -31,7 +31,7 @@ import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValue
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialGreen;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialIndigo;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialOrange;
-import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialPurple;
+import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMaterialMagenta;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesMonet;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesSky;
 import com.forrestguice.suntimes.naturalhour.ui.clockview.colors.ClockColorValuesSun;
@@ -104,7 +104,7 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             defaultColorIDs.addAll(Arrays.asList(
                     ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_DARK, ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT,
                     ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK, ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT,
-                    ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK, ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT,
+                    ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_DARK, ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_LIGHT,
                     ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK, ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT,
                     ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK, ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_LIGHT
             ));
@@ -177,11 +177,11 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
                 v = new ClockColorValuesMaterialGreen(context, false);
                 break;
 
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK:
-                v = new ClockColorValuesMaterialPurple(context, true);
+            case ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_DARK:
+                v = new ClockColorValuesMaterialMagenta(context, true);
                 break;
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT:
-                v = new ClockColorValuesMaterialPurple(context, false);
+            case ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_LIGHT:
+                v = new ClockColorValuesMaterialMagenta(context, false);
                 break;
 
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK:
@@ -216,8 +216,8 @@ public class ClockColorValuesCollection<T> extends ColorValuesCollection<ColorVa
             case ClockColorValuesMaterialIndigo.COLOR_ID_MATERIAL_INDIGO_LIGHT: return context.getString(R.string.defaultColors_name_indigo_light);
             case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_DARK: return context.getString(R.string.defaultColors_name_orange_dark);
             case ClockColorValuesMaterialOrange.COLOR_ID_MATERIAL_ORANGE_LIGHT: return context.getString(R.string.defaultColors_name_orange_light);
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_DARK: return context.getString(R.string.defaultColors_name_purple_dark);
-            case ClockColorValuesMaterialPurple.COLOR_ID_MATERIAL_PURPLE_LIGHT: return context.getString(R.string.defaultColors_name_purple_light);
+            case ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_DARK: return context.getString(R.string.defaultColors_name_magenta_dark);
+            case ClockColorValuesMaterialMagenta.COLOR_ID_MATERIAL_MAGENTA_LIGHT: return context.getString(R.string.defaultColors_name_magenta_light);
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_DARK: return context.getString(R.string.defaultColors_name_cyan_dark);
             case ClockColorValuesMaterialCyan.COLOR_ID_MATERIAL_CYAN_LIGHT: return context.getString(R.string.defaultColors_name_cyan_light);
             case ClockColorValuesMaterialGreen.COLOR_ID_MATERIAL_GREEN_DARK: return context.getString(R.string.defaultColors_name_green_dark);

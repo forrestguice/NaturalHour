@@ -504,8 +504,8 @@
     <string name="defaultColors_name_cyan_dark">Dark (Cyan)</string>
     <string name="defaultColors_name_cyan_light">Light (Cyan)</string>
 
-    <string name="defaultColors_name_purple_dark">Dark (Purple)</string>
-    <string name="defaultColors_name_purple_light">Light (Purple)</string>
+    <string name="defaultColors_name_magenta_dark">Dark (Magenta)</string>
+    <string name="defaultColors_name_magenta_light">Light (Magenta)</string>
 
     <string name="defaultColors_name_indigo_dark">Dark (Indigo)</string>
     <string name="defaultColors_name_indigo_light">Light (Indigo)</string>
