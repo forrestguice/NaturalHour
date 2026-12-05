@@ -68,9 +68,9 @@
         <item>Z</item>
         <item>H</item>
         <item>Θ</item>
-        <item>Ι</item>
+        <item>Ι</item>        <!-- 10 -->
+        <item>Κ</item>        <!-- 20 -->
     </string-array>
-
     <string-array name="greek_lower_numeral" translatable="false">
         <item />
         <item>α</item>
@@ -82,7 +82,92 @@
         <item>ζ</item>
         <item>η</item>
         <item>θ</item>
-        <item>ι</item>
+        <item>ι</item>        <!-- 10 -->
+        <item>κ</item>        <!-- 20 -->
+    </string-array>
+
+    <string-array name="coptic_upper_numeral" translatable="false">
+        <item />
+        <item>Ⲁ</item>
+        <item>Ⲃ</item>
+        <item>Ⲅ</item>
+        <item>Ⲇ</item>
+        <item>Ⲉ</item>
+        <item>Ⲋ</item>
+        <item>Ⲍ</item>
+        <item>Ⲏ</item>
+        <item>Ⲑ</item>
+        <item>Ⲓ</item>        <!-- 10 -->
+        <item>Ⲕ</item>        <!-- 20 -->
+    </string-array>
+    <string-array name="coptic_lower_numeral" translatable="false">
+        <item />
+        <item>ⲁ</item>
+        <item>ⲃ</item>
+        <item>ⲅ</item>
+        <item>ⲇ</item>
+        <item>ⲉ</item>
+        <item>ⲋ</item>
+        <item>ⲍ</item>
+        <item>ⲏ</item>
+        <item>ⲑ</item>
+        <item>ⲓ</item>        <!-- 10 -->
+        <item>ⲕ</item>        <!-- 20 -->
+    </string-array>
+
+    <string-array name="cyrillic_upper_numeral" translatable="false">
+        <item />
+        <item>А</item>
+        <item>В</item>
+        <item>Г</item>
+        <item>Д</item>
+        <item>Е</item>
+        <item>Ж</item>
+        <item>З</item>
+        <item>И</item>
+        <item>Ѳ</item>
+        <item>І</item>        <!-- 10 -->
+        <item>АІ</item>
+        <item>ВІ</item>
+        <item>ГІ</item>
+        <item>ДІ</item>
+        <item>ЕІ</item>
+        <item>ЖІ</item>
+        <item>ЗІ</item>
+        <item>ИІ</item>
+        <item>ѲІ</item>
+        <item>К</item>        <!-- 20 -->
+        <item>КА</item>
+        <item>КВ</item>
+        <item>КГ</item>
+        <item>КД</item>
+    </string-array>
+    <string-array name="cyrillic_lower_numeral" translatable="false">
+        <item />
+        <item>а</item>
+        <item>в</item>
+        <item>г</item>
+        <item>д</item>
+        <item>е</item>
+        <item>ж</item>
+        <item>з</item>
+        <item>и</item>
+        <item>ѳ</item>
+        <item>і</item>        <!-- 10 -->
+        <item>аі</item>
+        <item>ві</item>
+        <item>гі</item>
+        <item>ді</item>
+        <item>еі</item>
+        <item>жі</item>
+        <item>зі</item>
+        <item>иі</item>
+        <item>ѳі</item>
+        <item>к</item>        <!-- 20 -->
+        <item>ка</item>
+        <item>кв</item>
+        <item>кг</item>
+        <item>кд</item>
     </string-array>
 
     <string-array name="hebrew_numeral" translatable="false">
@@ -112,6 +197,161 @@
         <item>ךג</item>
         <item>ךד</item>
         <item>ךה</item>   <!-- 25 -->
+    </string-array>
+
+    <string-array name="cuneiform_numeral" translatable="false">
+        <item />
+        <item>𒁹</item>
+        <item>𒈫</item>
+        <item>𒐈</item>
+        <item>𒐉</item>
+        <item>𒐊</item>
+        <item>𒐋</item>
+        <item>𒐌</item>
+        <item>𒐍</item>
+        <item>𒐎</item>
+        <item>𒌋</item>
+        <item>𒌋𒁹</item>
+        <item>𒌋𒈫</item>
+        <item>𒌋𒐈</item>
+        <item>𒌋𒐉</item>
+        <item>𒌋𒐊</item>
+        <item>𒌋𒐋</item>
+        <item>𒌋𒐌</item>
+        <item>𒌋𒐍</item>
+        <item>𒌋𒐎</item>
+        <item>𒌋𒌋</item>
+        <item>𒑱𒁹</item>
+        <item>𒑱𒈫</item>
+        <item>𒑱𒐈</item>
+        <item>𒑱𒐉</item>
+    </string-array>
+
+    <string-array name="egyptian_numeral" translatable="false">
+        <item />
+        <item>𓏺</item>
+        <item>𓏻</item>
+        <item>𓏼</item>
+        <item>𓏽</item>
+        <item>𓏾</item>
+        <item>𓏿</item>
+        <item>𓐀</item>
+        <item>𓐁</item>
+        <item>𓐂</item>
+        <item>𓎆</item>
+    </string-array>
+
+    <string-array name="brahmi_numeral" translatable="false">
+        <item />
+        <item>𑁒</item>
+        <item>𑁓</item>
+        <item>𑁔</item>
+        <item>𑁕</item>
+        <item>𑁖</item>
+        <item>𑁗</item>
+        <item>𑁘</item>
+        <item>𑁙</item>
+        <item>𑁚</item>
+        <item>𑁛</item>        <!-- 10 -->
+        <item>𑁜</item>        <!-- 20 -->
+    </string-array>
+
+    <string-array name="braille_numeral" translatable="false">
+        <item>⠚</item>
+        <item>⠁</item>    <!-- ⠼⠁-->
+        <item>⠃</item>
+        <item>⠉</item>
+        <item>⠙</item>
+        <item>⠑</item>
+        <item>⠋</item>
+        <item>⠛</item>
+        <item>⠓</item>
+        <item>⠊</item>
+        <item>⠁⠚</item>   <!-- 10 -->
+        <item>⠁⠁</item>
+        <item>⠁⠃</item>
+        <item>⠁⠉</item>
+        <item>⠁⠙</item>
+        <item>⠁⠑</item>
+        <item>⠁⠋</item>
+        <item>⠁⠛</item>
+        <item>⠁⠓</item>
+        <item>⠁⠊</item>
+        <item>⠃⠚</item>   <!-- 20 -->
+        <item>⠃⠁</item>
+        <item>⠃⠃</item>
+        <item>⠃⠉</item>
+        <item>⠃⠙</item>
+    </string-array>
+
+    <string-array name="kanji_numeral" translatable="false">
+        <item />
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>七</item>
+        <item>八</item>
+        <item>九</item>
+        <item>十</item>       <!-- 10 -->
+        <item>二十</item>      <!-- 20 -->
+    </string-array>
+
+
+    <string-array name="chuvash_numeral" translatable="false">
+        <item />
+        <item>I</item>
+        <item>II</item>
+        <item>III</item>
+        <item>IIII</item>
+        <item>/</item>
+        <item>I/</item>
+        <item>II/</item>
+        <item>III/</item>
+        <item>IIII/</item>
+        <item>X</item>        <!-- 10 -->
+        <item>IX</item>
+        <item>IIX</item>
+        <item>IIIX</item>
+        <item>IIIIX</item>
+        <item>/X</item>
+        <item>I/X</item>
+        <item>II/X</item>
+        <item>III/X</item>
+        <item>IIII/X</item>
+        <item>XX</item>       <!-- 20 -->
+        <item>IXX</item>
+        <item>IIXX</item>
+        <item>IIIXX</item>
+        <item>IIIIXX</item>
+    </string-array>
+
+    <string-array name="eastern_arabic_numeral" translatable="false">
+        <item>٠</item>
+        <item>١</item>
+        <item>٢</item>
+        <item>٣</item>
+        <item>٤</item>
+        <item>٥</item>
+        <item>٦</item>
+        <item>٧</item>
+        <item>٨</item>
+        <item>٩</item>       <!-- 9 -->
+    </string-array>
+
+    <string-array name="western_arabic_numeral" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>       <!-- 9 -->
     </string-array>
 
 </resources>

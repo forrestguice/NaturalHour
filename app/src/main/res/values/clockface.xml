@@ -5,6 +5,7 @@
     <bool name="clockface_show_timezone">true</bool>
     <bool name="clockface_show_location">true</bool>
     <bool name="clockface_show_date">true</bool>
+    <bool name="clockface_show_datecard">true</bool>
     <bool name="clockface_show_vigilia">false</bool>
     <bool name="clockface_show_hand_simple">false</bool>
     <bool name="clockface_show_ticks_5m">true</bool>
@@ -20,7 +21,8 @@
 
     <!-- values -->
     <integer name="clockface_hourmode">0</integer>
-    <integer name="clockface_numerals">0</integer>
+    <integer name="clockface_numerals">0</integer>     <!-- 0; roman numerals -->
+    <integer name="clockface_numerals1">1</integer>    <!-- 1; western arabic -->
     <integer name="clockface_nightwatch_type">4</integer>
 
     <!-- dimensions -->
@@ -43,29 +45,32 @@
     <dimen name="clockface_text_large">14sp</dimen>
 
     <!-- light color theme -->
-    <color name="clockColorAstro_light">@color/grey_800</color>
-    <color name="clockColorNautical_light">@color/grey_600</color>
-    <color name="clockColorCivil_light">@color/grey_400</color>
-    <color name="clockColorAM_light">@color/grey_100</color>
-    <color name="clockColorPM_light">@color/grey_200</color>
+    <color name="clockColorAstro_light">@color/grey_500</color>
+    <color name="clockColorNautical_light">@color/grey_400</color>
+    <color name="clockColorCivil_light">@color/grey_300</color>
+    <color name="clockColorAM_light">@color/grey_50</color>
+    <color name="clockColorPM_light">@color/grey_100</color>
     <color name="clockColorDayBorder_light">#FFFFFF</color>
-    <color name="clockColorDay_light">@color/grey_400</color>
+    <color name="clockColorDay_light">@color/grey_100</color>
     <color name="clockColorDayLabel_light">@color/grey_800</color>
     <color name="clockColorDayFace_light">@color/grey_400</color>
     <color name="clockColorNightBorder_light">@color/grey_400</color>
-    <color name="clockColorNight_light">#3F51B5</color>
+    <color name="clockColorNight_light">@color/indigo_500</color>
     <color name="clockColorNightLabel_light">@color/grey_200</color>
-    <color name="clockColorNightFace_light">#000000</color>
+    <color name="clockColorNightFace_light">@color/indigo_100</color>
     <color name="clockColorBackground_light">@android:color/white</color>
     <color name="clockColorBackgroundAlt_light">@color/grey_400</color>
     <color name="clockColorFace_light">@color/grey_300</color>
     <color name="clockColorPlate_light">@color/grey_300</color>
-    <color name="clockColorFrame_light">@color/grey_850</color>
-    <color name="clockColorCenter_light">@color/grey_900</color>
-    <color name="clockColorHand_light">@color/deep_teal_200</color>
-    <color name="clockColorHand1_light">@color/deep_teal_500</color>
+    <color name="clockColorFrame_light">@color/grey_800</color>
+    <color name="clockColorCenter_light">@color/grey_800</color>
+    <color name="clockColorHand_light">@color/teal_200</color>
+    <color name="clockColorHand1_light">@color/teal_500</color>
+    <color name="clockColorLabel0_light">@color/grey_800</color>
     <color name="clockColorLabel1_light">@color/grey_800</color>
     <color name="clockColorLabel2_light">@color/grey_600</color>
+    <color name="clockColorLabel3_light">@color/grey_800</color>
+    <color name="clockColorLabel4_light">@color/grey_600</color>
 
     <!-- dark color theme -->
 
@@ -87,11 +92,14 @@
     <color name="clockColorFace_dark">@color/grey_900</color>
     <color name="clockColorPlate_dark">@color/grey_900</color>
     <color name="clockColorFrame_dark">@color/teal_a200</color>
-    <color name="clockColorCenter_dark">@color/deep_teal_200</color>
+    <color name="clockColorCenter_dark">@color/teal_a200</color>
     <color name="clockColorHand_dark">@color/deep_teal_200</color>
     <color name="clockColorHand1_dark">@color/deep_teal_500</color>
+    <color name="clockColorLabel0_dark">#FFFFFF</color>
     <color name="clockColorLabel1_dark">#FFFFFF</color>
     <color name="clockColorLabel2_dark">@color/grey_300</color>
+    <color name="clockColorLabel3_dark">#FFFFFF</color>
+    <color name="clockColorLabel4_dark">@color/grey_300</color>
 
     <!-- system color theme -->
 
@@ -116,11 +124,14 @@
     <color name="clockColorCenter">@color/clockColorCenter_light</color>
     <color name="clockColorHand">@color/clockColorHand_light</color>
     <color name="clockColorHand1">@color/clockColorHand1_light</color>
+    <color name="clockColorLabel0">@color/clockColorLabel0_light</color>
     <color name="clockColorLabel1">@color/clockColorLabel1_light</color>
     <color name="clockColorLabel2">@color/clockColorLabel2_light</color>
+    <color name="clockColorLabel3">@color/clockColorLabel3_light</color>
+    <color name="clockColorLabel4">@color/clockColorLabel4_light</color>
 
     <string-array name="clockface_collection">     <!-- items should contain a json {} string; quote " characters must be escaped. -->
-        <!--<item>{\"colorValuesID\":\"extra\",\"color_plate\":\"#ff212121\",\"color_face\":\"#ff212121\",\"color_frame\":\"#ffeeeeee\",\"color_center\":\"#ff80cbc4\",\"color_hand\":\"#ff80cbc4\",\"color_label0\":\"#ffffffff\",\"color_label1\":\"#ffe0e0e0\",\"color_ring_day\":\"#ff424242\",\"color_ring_day_label\":\"#ffffffff\",\"color_ring_day_stroke\":\"#ffffffff\",\"color_face_day\":\"#ffbdbdbd\",\"color_ring_night\":\"#ff000000\",\"color_ring_night_label\":\"#ffffffff\",\"color_ring_night_stroke\":\"#ff757575\",\"color_face_night\":\"#ff000000\",\"color_face_am\":\"#ff757575\",\"color_face_pm\":\"#ff666666\",\"color_face_astro\":\"#ff1a1a1a\",\"color_face_nautical\":\"#ff333333\",\"color_face_civil\":\"#ff4d4d4d\"}</item>-->
+        <!--<item>{\"colorValuesID\":\"extra\",\"color_plate\":\"#ff212121\",\"color_face\":\"#ff212121\",\"color_frame\":\"#ffeeeeee\",\"color_center\":\"#ff80cbc4\",\"color_hand\":\"#ff80cbc4\",\"color_label0\":\"#ffffffff\",\"color_label_tz\":\"#ffe0e0e0\",\"color_ring_day\":\"#ff424242\",\"color_ring_day_label\":\"#ffffffff\",\"color_ring_day_stroke\":\"#ffffffff\",\"color_face_day\":\"#ffbdbdbd\",\"color_ring_night\":\"#ff000000\",\"color_ring_night_label\":\"#ffffffff\",\"color_ring_night_stroke\":\"#ff757575\",\"color_face_night\":\"#ff000000\",\"color_face_am\":\"#ff757575\",\"color_face_pm\":\"#ff666666\",\"color_face_astro\":\"#ff1a1a1a\",\"color_face_nautical\":\"#ff333333\",\"color_face_civil\":\"#ff4d4d4d\"}</item>-->
     </string-array>
 
     <bool name="def_fullscreen_keep_screen_on">false</bool>

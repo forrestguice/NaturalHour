@@ -82,8 +82,22 @@ public class NaturalHourClockBitmap
     public static final int NUMERALS_GREEK_UPPER = 5;
     public static final int NUMERALS_GREEK_LOWER = 6;
     public static final int NUMERALS_ARMENIAN = 7;
+    public static final int NUMERALS_CUNEIFORM = 8;
+    public static final int NUMERALS_EGYPTIAN = 9;
+    public static final int NUMERALS_CYRILLIC_UPPER = 10;
+    public static final int NUMERALS_CYRILLIC_LOWER = 11;
+    public static final int NUMERALS_COPTIC_UPPER = 12;
+    public static final int NUMERALS_COPTIC_LOWER = 13;
+    public static final int NUMERALS_BRAILLE = 14;
+    public static final int NUMERALS_BRAHMI = 15;
+    public static final int NUMERALS_CHUVASH = 16;
+    public static final int NUMERALS_KANJI = 17;
+    public static final int NUMERALS_ARABIC_EASTERN = 18;
     public static final int NUMERALS_LOCALE = 100;
     public static final int NUMERALS_DEFAULT = NUMERALS_ROMAN;
+
+    public static final String VALUE_NUMERALS1 = "clockface_numerals1";
+    public static final int NUMERALS1_DEFAULT = NUMERALS_ARABIC;
 
     public static final String FLAG_START_AT_TOP = "clockface_startAtTop";
     public static final String FLAG_CENTER_NOON = "clockface_centerNoon";
@@ -91,6 +105,7 @@ public class NaturalHourClockBitmap
     public static final String FLAG_SHOW_TIMEZONE = "clockface_showTimeZone";
     public static final String FLAG_SHOW_LOCATION = "clockface_showLocation";
     public static final String FLAG_SHOW_DATE = "clockface_showDate";
+    public static final String FLAG_SHOW_DATECARD = "clockface_showDateCard";
     public static final String FLAG_SHOW_DATEYEAR = "clockface_showDateYear";
     public static final String FLAG_SHOW_HAND_SIMPLE = "clockface_showHandSimple";
     public static final String FLAG_SHOW_BACKGROUND_PLATE = "clockface_showBackgroundPlate";
@@ -105,22 +120,24 @@ public class NaturalHourClockBitmap
     public static final String FLAG_SHOW_SECONDS = "clockface_showSeconds";
 
     public static final String[] FLAGS = new String[] { FLAG_START_AT_TOP, FLAG_CENTER_NOON, FLAG_SHOW_NIGHTWATCH, FLAG_SHOW_TIMEZONE, FLAG_SHOW_LOCATION,
-            FLAG_SHOW_DATE, FLAG_SHOW_DATEYEAR, FLAG_SHOW_HAND_SIMPLE, FLAG_SHOW_BACKGROUND_PLATE, FLAG_SHOW_BACKGROUND_DAY,
+            FLAG_SHOW_DATE, FLAG_SHOW_DATECARD, FLAG_SHOW_DATEYEAR, FLAG_SHOW_HAND_SIMPLE, FLAG_SHOW_BACKGROUND_PLATE, FLAG_SHOW_BACKGROUND_DAY,
             FLAG_SHOW_BACKGROUND_NIGHT, FLAG_SHOW_BACKGROUND_AMPM, FLAG_SHOW_BACKGROUND_TWILIGHTS, FLAG_SHOW_TICKS_15M, FLAG_SHOW_TICKS_5M,
             FLAG_SHOW_BACKGROUND_MIDNIGHT, FLAG_SHOW_BACKGROUND_NOON, FLAG_SHOW_SECONDS
     };
-    public static final String[] VALUES = new String[] { VALUE_HOURMODE, VALUE_NUMERALS, VALUE_NIGHTWATCH_TYPE };
+    public static final String[] VALUES = new String[] { VALUE_HOURMODE, VALUE_NUMERALS, VALUE_NUMERALS1, VALUE_NIGHTWATCH_TYPE };
 
     protected ContentValues flags = new ContentValues();
     protected void initFlags(Context context)
     {
         setValueIfUnset(VALUE_HOURMODE, context.getResources().getInteger(R.integer.clockface_hourmode));
         setValueIfUnset(VALUE_NUMERALS, context.getResources().getInteger(R.integer.clockface_numerals));
+        setValueIfUnset(VALUE_NUMERALS1, context.getResources().getInteger(R.integer.clockface_numerals1));
         setValueIfUnset(VALUE_NIGHTWATCH_TYPE, context.getResources().getInteger(R.integer.clockface_nightwatch_type));
 
         setFlagIfUnset(FLAG_SHOW_TIMEZONE, context.getResources().getBoolean(R.bool.clockface_show_timezone));
         setFlagIfUnset(FLAG_SHOW_LOCATION, context.getResources().getBoolean(R.bool.clockface_show_location));
         setFlagIfUnset(FLAG_SHOW_DATE, context.getResources().getBoolean(R.bool.clockface_show_date));
+        setFlagIfUnset(FLAG_SHOW_DATECARD, context.getResources().getBoolean(R.bool.clockface_show_datecard));
         setFlagIfUnset(FLAG_SHOW_DATEYEAR, false);
         setFlagIfUnset(FLAG_SHOW_NIGHTWATCH, context.getResources().getBoolean(R.bool.clockface_show_vigilia));
         setFlagIfUnset(FLAG_SHOW_HAND_SIMPLE, context.getResources().getBoolean(R.bool.clockface_show_hand_simple));
@@ -180,6 +197,7 @@ public class NaturalHourClockBitmap
             case FLAG_SHOW_TIMEZONE: return context.getResources().getBoolean(R.bool.clockface_show_timezone);
             case FLAG_SHOW_LOCATION: return context.getResources().getBoolean(R.bool.clockface_show_location);
             case FLAG_SHOW_DATE: return context.getResources().getBoolean(R.bool.clockface_show_date);
+            case FLAG_SHOW_DATECARD: return context.getResources().getBoolean(R.bool.clockface_show_datecard);
             case FLAG_SHOW_NIGHTWATCH: return context.getResources().getBoolean(R.bool.clockface_show_vigilia);
             case FLAG_SHOW_HAND_SIMPLE: return context.getResources().getBoolean(R.bool.clockface_show_hand_simple);
             case FLAG_SHOW_BACKGROUND_PLATE: return context.getResources().getBoolean(R.bool.clockface_show_background_plate);
@@ -202,6 +220,7 @@ public class NaturalHourClockBitmap
         {
             case VALUE_HOURMODE: return HOURMODE_DEFAULT;
             case VALUE_NUMERALS: return NUMERALS_DEFAULT;
+            case VALUE_NUMERALS1: return NUMERALS1_DEFAULT;
             case VALUE_NIGHTWATCH_TYPE: return NIGHTWATCH_DEFAULT;
             default: return -1;
         }
@@ -277,7 +296,7 @@ public class NaturalHourClockBitmap
         if (getFlag(NaturalHourClockBitmap.FLAG_SHOW_SECONDS)) {
             drawTicksSeconds(data, canvas, cX, cY, timeFormat);
         }
-        drawTickLabels(data, canvas, cX, cY, timeFormat);
+        drawTickLabels(context, data, canvas, cX, cY, timeFormat);
 
         paintTickLarge.setColor(colors.getColor(ClockColorValues.COLOR_FRAME));
         canvas.drawCircle(cX, cY, radiusInner(cX), paintTickLarge);
@@ -312,7 +331,7 @@ public class NaturalHourClockBitmap
     private int textSmall;
     private int textTiny;
 
-    protected Paint paint, paintLabel, paintHand,
+    protected Paint paint, paintLabel, paintLabelBold, paintHand,
             paintTickHuge, paintTickLarge, paintTickMedium, paintTickSmall, paintTickTiny,
             paintArcDayFill, paintArcDayBorder, paintFillDay,
             paintArcNightFill, paintArcNightBorder, paintFillNight,
@@ -361,6 +380,15 @@ public class NaturalHourClockBitmap
         paintLabel.setAntiAlias(true);
         paintLabel.setTextAlign(Paint.Align.CENTER);
         paintLabel.setTextSize(textSmall);
+
+        paintLabelBold = new Paint();
+        paintLabelBold.setColor(colors.getColor(ClockColorValues.COLOR_LABEL));
+        paintLabelBold.setStyle(Paint.Style.FILL);
+        paintLabelBold.setStrokeWidth(context.getResources().getDimension(R.dimen.clockface_stroke_width));
+        paintLabelBold.setAntiAlias(true);
+        paintLabelBold.setTextAlign(Paint.Align.CENTER);
+        paintLabelBold.setTextSize(textSmall);
+        paintLabelBold.setTypeface(Typeface.create(paint.getTypeface(), Typeface.BOLD));
 
         paintHand = new Paint();
         paintHand.setColor(colors.getColor(ClockColorValues.COLOR_HAND));
@@ -750,10 +778,8 @@ public class NaturalHourClockBitmap
         }
     }
 
-    protected void drawTickLabels(NaturalHourData data, Canvas canvas, float cX, float cY, int timeFormat)
+    protected void drawTickLabels(Context context, NaturalHourData data, Canvas canvas, float cX, float cY, int timeFormat)
     {
-        paint.setColor(colors.getColor(ClockColorValues.COLOR_LABEL));
-
         float r0 = radiusInner(cX);
         float rHugeTick = r0 - tickLength_huge;
         float rLargeTick = r0 - tickLength_large;
@@ -782,6 +808,7 @@ public class NaturalHourClockBitmap
             int textSize = isMajorTick ? textLarge :
                     i % 3 == 0 ? textMedium : textSmall;
             paint.setTextSize(textSize);
+            paint.setColor(colors.getColor(isMajorTick ? ClockColorValues.COLOR_LABEL : ClockColorValues.COLOR_LABEL1));
 
             int j;
             String label;
@@ -789,18 +816,22 @@ public class NaturalHourClockBitmap
             {
                 case TIMEFORMAT_6:
                     j = (i == 24 || i == 18 || i == 12 || i == 6 ? 6 : (i % 6));
-                    label = "" + j;
+                    label = getNumeral1(context, j);
                     break;
 
                 case TIMEFORMAT_12:
                     j = (i == 24 || i == 12 ? 12 : (i % 12));
-                    label = "" + j;
+                    label = getNumeral1(context, j);
                     break;
 
                 case TIMEFORMAT_24:
                 default:
                     j = i;
-                    label = (i < 10) ? "0" + j : "" + j;
+                    if (getValue(VALUE_NUMERALS1) == NUMERALS_ARABIC) {
+                        label = (i < 10) ? "0" + j : "" + j;
+                    } else {
+                        label = getNumeral1(context, j);
+                    }
                     break;
             }
             //int j = is24 ? i : (i == 24 || i == 12 ? 12 : (i % 12));
@@ -898,14 +929,15 @@ public class NaturalHourClockBitmap
                 double arcAngle = (alongBottom ? nightAngle : dayAngle);
                 double sweepAngle = (alongBottom ? -1 : 1) * dayHourAngle * 12;
                 path.addArc(circle, (float) Math.toDegrees(arcAngle), (float) Math.toDegrees(sweepAngle));
-                paint.setTextSize(textMedium);
+                paintLabelBold.setColor(colors.getColor(ClockColorValues.COLOR_LABEL_DATE));
+                paintLabelBold.setTextSize(textMedium);
 
                 //Calendar date = Calendar.getInstance(timezone);
                 //date.setTimeInMillis(data.getDateMillis());
                 //String[] weekSymbols = getContext().getResources().getStringArray(R.array.week_symbols);
                 //String weekSymbol = weekSymbols[date.get(Calendar.DAY_OF_WEEK)-1];
                 CharSequence dateString = formatDate(context, data.getDateMillis());
-                canvas.drawTextOnPath(dateString.toString(),  path, 0, textMedium/3f, paint);
+                canvas.drawTextOnPath(dateString.toString(),  path, 0, textMedium/3f, paintLabelBold);
             }
 
             if (flags.getAsBoolean(FLAG_SHOW_LOCATION))
@@ -914,7 +946,7 @@ public class NaturalHourClockBitmap
                 final RectF circle = new RectF(cX - r, cY - r, cX + r, cY + r);
                 Path path = new Path();
                 path.addArc(circle, (float) Math.toDegrees(-Math.PI/2d + Math.PI/4d), (float) Math.toDegrees(Math.PI/8));
-                paintLabel.setColor(colors.getColor(ClockColorValues.COLOR_LABEL1));
+                paintLabel.setColor(colors.getColor(ClockColorValues.COLOR_LABEL_LOC));
                 paintLabel.setTextSize(textTiny);
                 CharSequence location = DisplayStrings.formatLocation(context, data.getLatitude(), data.getLongitude(), 2);
                 canvas.drawTextOnPath(location.toString(), path, 0, textSmall/3f, paintLabel);
@@ -1050,7 +1082,7 @@ public class NaturalHourClockBitmap
         double arcAngle = NaturalHourData.simplifyAngle(startAngle + (alongBottom ? Math.PI/2d - arcAngleOffset : -Math.PI/2 + arcAngleOffset));
         double sweepAngle = alongBottom ? -Math.PI : Math.PI;
         path.addArc(circle, (float) Math.toDegrees(arcAngle), (float) Math.toDegrees(sweepAngle));
-        p.setColor(colors.getColor(ClockColorValues.COLOR_LABEL1));
+        p.setColor(colors.getColor(ClockColorValues.COLOR_LABEL_TZ));
         p.setTextSize(textSmall);
         canvas.drawTextOnPath(text, path, 0, 0, p);
     }
@@ -1070,14 +1102,28 @@ public class NaturalHourClockBitmap
     public String getNumeral(Context context, int i) {
         return getNumeral(context, getValue(VALUE_NUMERALS), i);
     }
+    public String getNumeral1(Context context, int i) {
+        return getNumeral(context, getValue(VALUE_NUMERALS1), i);
+    }
 
     public static String getNumeral(Context context, int type, int i)
     {
         switch (type)
         {
-            case NUMERALS_ARABIC: return DisplayStrings.arabicNumeral(context, i);
+            case NUMERALS_ARABIC: return DisplayStrings.westernArabicNumeral(context, i);
+            case NUMERALS_ARABIC_EASTERN: return DisplayStrings.easternArabicNumeral(context, i);
             case NUMERALS_ATTIC: return DisplayStrings.atticNumeral(context, i);
             case NUMERALS_ARMENIAN: return DisplayStrings.armenianNumeral(context, i);
+            case NUMERALS_CUNEIFORM: return DisplayStrings.cuneiformNumeral(context, i);
+            case NUMERALS_COPTIC_UPPER: return DisplayStrings.copticNumeral(context, i, false);
+            case NUMERALS_COPTIC_LOWER: return DisplayStrings.copticNumeral(context, i, true);
+            case NUMERALS_CYRILLIC_UPPER: return DisplayStrings.cyrillicNumeral(context, i, false);
+            case NUMERALS_CYRILLIC_LOWER: return DisplayStrings.cyrillicNumeral(context, i, true);
+            case NUMERALS_BRAHMI: return DisplayStrings.brahmiNumeral(context, i);
+            case NUMERALS_CHUVASH: return DisplayStrings.chuvashNumeral(context, i);
+            case NUMERALS_KANJI: return DisplayStrings.kanjiNumeral(context, i);
+            case NUMERALS_BRAILLE: return DisplayStrings.brailleNumeral(context, i);
+            case NUMERALS_EGYPTIAN: return DisplayStrings.egyptianNumeral(context, i);
             case NUMERALS_ETRUSCAN: return DisplayStrings.etruscanNumeral(context, i);
             case NUMERALS_HEBREW: return DisplayStrings.hebrewNumeral(context, i);
             case NUMERALS_GREEK_UPPER: return DisplayStrings.greekNumeral(context, i, false);

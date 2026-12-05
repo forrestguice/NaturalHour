@@ -25,6 +25,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Build;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import android.text.Html;
@@ -44,27 +45,68 @@ import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TimeZone;
 
 public class DisplayStrings
 {
+    private static final Map<Integer, String[]> arrays = new HashMap<>();
+    protected static String[] getStringArray(@NonNull Context context, int arrayID)
+    {
+        String[] array = arrays.get(arrayID);
+        if (array == null) {
+            arrays.put(arrayID, array = context.getResources().getStringArray(arrayID));
+        }
+        return array;
+    }
+
     public static String numeral(@NonNull Context context, int hour, String[] numerals)
     {
         StringBuilder result = new StringBuilder();
-        String ten = numerals[10];
-
         int tens = hour / 10;
         int ones = hour % 10;
-        for (int i=0; i<tens; i++) {
-            result.append(ten);
+
+        if (tens > 0)
+        {
+            if (numerals.length > 11)
+            {
+                int i = 10 + (tens - 1);         // numerals: 0-10, 20, ...
+                if (i >= numerals.length) {
+                    throw new UnsupportedOperationException("Numeral `" + hour + "` is out of range! The array supports up to " + numerals[numerals.length-1] + "9.");
+                }
+                result.append(numerals[i]);          // e.g. 21 is KI
+
+            } else if (numerals.length == 11) {
+                String ten = numerals[10];       // numerals: 0-10
+                for (int i=0; i<tens; i++) {
+                    result.append(ten);              // e.g. 21 is XXI
+                }
+
+            } else if (numerals.length == 10) {
+                result.append(numerals[tens % 10]);  // numerals: 0-9
+
+            } else {
+                throw new IllegalArgumentException("Numeral arrays must have a length of 10, 11, or more, but the provided array has " + numerals.length + " elements.");
+            }
         }
+
         result.append(numerals[ones]);
         return result.toString();
     }
 
+    @Deprecated
     public static String arabicNumeral(@NonNull Context context, int hour) {
         return Integer.toString(hour);
+    }
+
+    public static String easternArabicNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.eastern_arabic_numeral));
+    }
+
+    public static String westernArabicNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.western_arabic_numeral));
     }
 
     public static String localizedNumeral(@NonNull Context context, @NonNull Locale locale, int hour) {
@@ -72,19 +114,59 @@ public class DisplayStrings
     }
 
     public static String romanNumeral(@NonNull Context context, int hour) {
-        return numeral(context, hour, context.getResources().getStringArray(R.array.roman_numeral));
+        return numeral(context, hour, getStringArray(context, R.array.roman_numeral));
     }
 
     public static String greekNumeral(@NonNull Context context, int hour, boolean lowerCase) {
-        return numeral(context, hour, context.getResources().getStringArray((lowerCase ? R.array.greek_lower_numeral : R.array.greek_upper_numeral)));
+        return numeral(context, hour, getStringArray(context, lowerCase ? R.array.greek_lower_numeral : R.array.greek_upper_numeral));
     }
 
+    public static String copticNumeral(@NonNull Context context, int hour, boolean lowerCase) {
+        return numeral(context, hour, getStringArray(context, lowerCase ? R.array.coptic_lower_numeral : R.array.coptic_upper_numeral));
+    }
+
+    public static String egyptianNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.egyptian_numeral));
+    }
+
+    public static String cuneiformNumeral(@NonNull Context context, int hour) {
+        String[] numerals = getStringArray(context, R.array.cuneiform_numeral);
+        return numerals[hour];
+    }
+
+    public static String cyrillicNumeral(@NonNull Context context, int hour, boolean lowerCase) {
+        String[] numerals = getStringArray(context, lowerCase ? R.array.cyrillic_lower_numeral : R.array.cyrillic_upper_numeral);
+        return numerals[hour];
+    }
+
+    public static String kanjiNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.kanji_numeral));
+    }
+
+    public static String brahmiNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.brahmi_numeral  ));
+    }
+
+    public static String brailleNumeral(@NonNull Context context, int hour) {
+        String[] numerals = getStringArray(context, R.array.braille_numeral);
+        return numerals[hour];
+    }
+
+    public static String chuvashNumeral(@NonNull Context context, int hour) {
+        String[] numerals = getStringArray(context, R.array.chuvash_numeral);
+        return numerals[hour];
+    }
 
     public static String atticNumeral(@NonNull Context context, int hour) {
-        return numeral(context, hour, context.getResources().getStringArray(R.array.attic_numeral));
+        return numeral(context, hour, getStringArray(context, R.array.attic_numeral));
     }
 
-    public static String armenianNumeral(@NonNull Context context, int hour)
+    public static String armenianNumeral(@NonNull Context context, int hour) {
+        return numeral(context, hour, getStringArray(context, R.array.armenian_numeral));
+    }
+
+    @Deprecated
+    public static String armenianNumeral0(@NonNull Context context, int hour)
     {
         StringBuilder result = new StringBuilder();
         String[] numerals = context.getResources().getStringArray(R.array.armenian_numeral);
@@ -108,12 +190,12 @@ public class DisplayStrings
     }
 
     public static String etruscanNumeral(@NonNull Context context, int hour) {
-        return numeral(context, hour, context.getResources().getStringArray(R.array.etruscan_numeral));
+        return numeral(context, hour, getStringArray(context, R.array.etruscan_numeral));
     }
 
     public static String hebrewNumeral(@NonNull Context context, int hour)
     {
-        String[] numerals = context.getResources().getStringArray(R.array.hebrew_numeral);
+        String[] numerals = getStringArray(context, R.array.hebrew_numeral);
         return numerals[hour];
     }
 

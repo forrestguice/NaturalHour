@@ -104,6 +104,8 @@ public class ColorValuesSheetActivity extends AppCompatActivity
             colorSheet.setColorTag(intent.getStringExtra(EXTRA_COLORTAG));
             colorSheet.setColorCollection((ColorValuesCollection<ColorValues>) intent.getParcelableExtra(EXTRA_COLLECTION));
             colorSheet.setPreviewKeys(intent.getStringArrayExtra(EXTRA_PREVIEW_KEYS));
+            colorSheet.setShowPreview(false, true);
+            colorSheet.setShowPreview(true, true);
             colorSheet.setMode(ColorValuesSheetFragment.MODE_SELECT);
             colorSheet.setShowBack(false);
             colorSheet.setShowMenu(false);

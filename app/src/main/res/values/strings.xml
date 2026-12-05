@@ -60,6 +60,7 @@
     <string name="action_about">About</string>
 
     <string name="pref_category_general">General</string>
+    <string name="pref_category_fullscreen">Fullscreen</string>    <!-- TODO -->
     <string name="pref_category_widget">Widget</string>
     <string name="pref_category_clockface">Clock face</string>
     <string name="pref_category_orientation">Clock Orientation</string>
@@ -72,6 +73,7 @@
     <string name="pref_title_center_noon">Center on solar noon</string>
     <string name="pref_title_show_noon">Show solar noon</string>
     <string name="pref_title_show_date">Show date</string>
+    <string name="pref_title_show_datecard">Show date card</string>
     <string name="pref_title_show_timezone">Show time zone</string>
     <string name="pref_title_show_location">Show location</string>
     <string name="pref_title_show_night">Show night period</string>
@@ -202,27 +204,71 @@
         <item>11</item>
     </string-array>
 
-    <string name="pref_title_numerals">Numerals</string>
+    <string name="pref_title_numerals">Numerals (Outer Dial)</string>    <!-- TODO: update -->
+    <string name="pref_title_numerals1">Numerals (Inner Dial)</string>    <!-- TODO -->
+    <string name="numerals_attic">Attic</string>
+    <string name="numerals_armenian">Armenian</string>
+    <string name="numerals_bramhi">Brahmi</string>
+    <string name="numerals_braille">Braille</string>
+    <string name="numerals_chuvash">Chuvash</string>
+    <string name="numerals_cuneiform">Cuneiform</string>
+    <string name="numerals_coptic_uppercase">Coptic (uppercase)</string>
+    <string name="numerals_coptic_lowercase">Coptic (lowercase)</string>
+    <string name="numerals_cyrillic_uppercase">Cyrillic (uppercase)</string>
+    <string name="numerals_cyrillic_lowercase">Cyrillic (lowercase)</string>
+    <string name="numerals_egyptian">Egyptian</string>
+    <string name="numerals_etruscan">Etruscan</string>
+    <string name="numerals_greek_uppercase">Greek (uppercase)</string>
+    <string name="numerals_greek_lowercase">Greek (lowercase)</string>
+    <string name="numerals_hebrew">Hebrew</string>
+    <string name="numerals_kanji">Kanji</string>
+    <string name="numerals_localized">Localized</string>
+    <string name="numerals_roman">Roman</string>
+    <string name="numerals_western_arabic">Western Arabic</string>
+    <string name="numerals_eastern_arabic">Eastern Arabic</string>
+
     <string-array name="pref_numerals_display">
-        <item>Attic</item>
-        <item>Armenian</item>
-        <item>Etruscan</item>
-        <item>Greek (uppercase)</item>
-        <item>Greek (lowercase)</item>
-        <item>Hebrew</item>
-        <item>Localized</item>
-        <item>Roman</item>
-        <item>Western Arabic</item>
+        <item>@string/numerals_attic</item>
+        <item>@string/numerals_armenian</item>
+        <item>@string/numerals_bramhi</item>
+        <item>@string/numerals_braille</item>
+        <item>@string/numerals_chuvash</item>
+        <item>@string/numerals_cuneiform</item>
+        <item>@string/numerals_coptic_uppercase</item>
+        <item>@string/numerals_coptic_lowercase</item>
+        <item>@string/numerals_cyrillic_uppercase</item>
+        <item>@string/numerals_cyrillic_lowercase</item>
+        <item>@string/numerals_egyptian</item>
+        <item>@string/numerals_etruscan</item>
+        <item>@string/numerals_greek_uppercase</item>
+        <item>@string/numerals_greek_lowercase</item>
+        <item>@string/numerals_hebrew</item>
+        <item>@string/numerals_kanji</item>
+        <item>@string/numerals_localized</item>
+        <item>@string/numerals_roman</item>
+        <item>@string/numerals_eastern_arabic</item>
+        <item>@string/numerals_western_arabic</item>
     </string-array>
     <string-array name="pref_numerals_values" translatable="false">  <!-- one-to-one with pref_numerals_display -->
         <item>2</item>   <!-- items must be "int" (parsed to int when saved) -->
         <item>7</item>
+        <item>15</item>
+        <item>14</item>
+        <item>16</item>
+        <item>8</item>
+        <item>12</item>
+        <item>13</item>
+        <item>10</item>
+        <item>11</item>
+        <item>9</item>
         <item>4</item>
         <item>5</item>
         <item>6</item>
         <item>3</item>
+        <item>17</item>
         <item>100</item>
         <item>0</item>
+        <item>18</item>
         <item>1</item>
     </string-array>
 
@@ -424,8 +470,11 @@
     <string name="clockface_start">Start</string>
     <string name="clockface_seconds_major">Seconds (major)</string>
     <string name="clockface_seconds_minor">Seconds (minor)</string>
-    <string name="clockface_label">Label1</string>
-    <string name="clockface_label1">Label2</string>
+    <string name="clockface_label_dial">Label [Dial (major)]</string>    <!-- TODO -->
+    <string name="clockface_label_dial1">Label [Dial (minor)]</string>    <!-- TODO -->
+    <string name="clockface_label_tz">Label (time zone)</string>    <!-- TODO -->
+    <string name="clockface_label_date">Label (date)</string>    <!-- TODO -->
+    <string name="clockface_label_loc">Label (location)</string>    <!-- TODO -->
     <string name="clockface_ring_day">Day Hours</string>
     <string name="clockface_ring_night">Night Hours</string>
     <string name="clockface_face_day">Day (Face)</string>
@@ -440,13 +489,32 @@
     <string name="defaultColors_name">Default</string>
     <string name="defaultColors_name_dark">Dark</string>
     <string name="defaultColors_name_light">Light</string>
-    <string name="defaultColors_name_az">Sun (Dark)</string>
+    <string name="defaultColors_name_az">Dark (Sun)</string>
+    <string name="defaultColors_name_blue_dark">Dark (Blue)</string>
+
+    <string name="defaultColors_name_monet_dark">Dark (Material You)</string>
+    <string name="defaultColors_name_monet_light">Light (Material You)</string>
+
+    <string name="defaultColors_name_orange_dark">Dark (Orange)</string>
+    <string name="defaultColors_name_orange_light">Light (Orange)</string>
+
+    <string name="defaultColors_name_green_dark">Dark (Green)</string>
+    <string name="defaultColors_name_green_light">Light (Green)</string>
+
+    <string name="defaultColors_name_cyan_dark">Dark (Cyan)</string>
+    <string name="defaultColors_name_cyan_light">Light (Cyan)</string>
+
+    <string name="defaultColors_name_magenta_dark">Dark (Magenta)</string>
+    <string name="defaultColors_name_magenta_light">Light (Magenta)</string>
+
+    <string name="defaultColors_name_indigo_dark">Dark (Indigo)</string>
+    <string name="defaultColors_name_indigo_light">Light (Indigo)</string>
 
     <string name="suggest_colorid">Custom</string>       <!-- edittext hint -->
     <string name="hint_colorid">ID</string>              <!-- edittext hint -->
     <string name="hint_colorlabel">Label</string>        <!-- edittext hint -->   <!-- TODO -->
     <string name="error_colorid_empty">ID required</string>                  <!-- edittext error text -->
-    <string name="error_colorid_spaces">ID may not contains spaces</string>   <!-- edittext error text -->
+    <string name="error_colorid_spaces">ID may not contain spaces</string>   <!-- edittext error text -->
     <string name="error_colorlabel_empty">Label required</string>           <!-- edittext error text -->    <!-- TODO -->
     <string name="msg_colors_saved">Saved %s</string>        <!-- toast -->
     <string name="msg_colors_deleted">Removed %s</string>    <!-- toast -->

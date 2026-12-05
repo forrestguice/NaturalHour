@@ -44,6 +44,8 @@ import com.forrestguice.suntimes.naturalhour.ui.ThrottledClickListener;
 import com.forrestguice.suntimes.naturalhour.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class ColorValuesSelectFragment extends ColorValuesFragment
@@ -306,7 +308,19 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     protected ArrayAdapter<ColorValuesItem> initAdapter(Context context)
     {
         ColorValuesItem[] items = (colorCollection == null ? new ColorValuesItem[0] : ColorValuesItem.createItems(context, colorCollection, previewKeys()));
-        return new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors, items);
+        ArrayList<ColorValuesItem> itemList = new ArrayList<>(Arrays.asList(items));
+        Collections.sort(itemList);
+        ColorValuesArrayAdapter adapter = new ColorValuesArrayAdapter(context, R.layout.layout_listitem_colors1, itemList);
+        adapter.setShowPreview(false, showPreview(false));
+        adapter.setShowPreview(true, showPreview(true));
+        return adapter;
+    }
+
+    public void setShowPreview(boolean dropdown, boolean value) {
+        getArguments().putBoolean("showPreview" + (dropdown ? "_dropdown" : ""), value);
+    }
+    public boolean showPreview(boolean dropdown) {
+        return getArguments().getBoolean("showPreview" + (dropdown ? "_dropdown" : ""), dropdown);
     }
 
     public void setPreviewKeys(String... keys) {
@@ -466,7 +480,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     /**
      * ColorValuesItem
      */
-    public static class ColorValuesItem
+    public static class ColorValuesItem implements Comparable<ColorValuesItem>
     {
         public String displayString;
         public String colorsID;
@@ -522,6 +536,11 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
                 return collection.getColors(context, colorsID, ContextCompat.getColor(context, R.color.transparent), previewKeys);
             }
         }
+
+        @Override
+        public int compareTo(ColorValuesItem other) {
+            return displayString.compareTo(other.displayString);
+        }
     }
 
     /**
@@ -531,6 +550,8 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
     {
         private int resourceID, dropDownResourceID;
         private ColorValuesItem selectedItem;
+        private boolean showPreview_normal = false;
+        private boolean showPreview_dropdown = true;
 
         public ColorValuesArrayAdapter(@NonNull Context context, int resource) {
             super(context, resource);
@@ -573,6 +594,16 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             return items;
         }
 
+        public void setShowPreview(boolean dropdown, boolean value)
+        {
+            if (dropdown) {
+                showPreview_dropdown = value;
+            } else showPreview_normal = value;
+        }
+        public boolean showPreview(boolean dropdown) {
+            return (dropdown ? showPreview_dropdown : showPreview_normal);
+        }
+
         @Override
         public void setDropDownViewResource(int resID) {
             super.setDropDownViewResource(resID);
@@ -581,16 +612,16 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
 
         @Override
         public View getDropDownView(int position, View convertView, @NonNull ViewGroup parent) {
-            return getItemView(position, convertView, parent, dropDownResourceID);
+            return getItemView(position, convertView, parent, dropDownResourceID, true);
         }
 
         @Override
         @NonNull
         public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-            return getItemView(position, convertView, parent, resourceID);
+            return getItemView(position, convertView, parent, resourceID, false);
         }
 
-        private View getItemView(int position, View convertView, @NonNull ViewGroup parent, int resID)
+        private View getItemView(int position, View convertView, @NonNull ViewGroup parent, int resID, boolean isDropdown)
         {
             View view = convertView;
             if (view == null) {
@@ -610,8 +641,15 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
             }
 
             int[] previewColors = item.previewColors;
-            View[] previews = new View[] { view.findViewById(R.id.colorPreview0), view.findViewById(R.id.colorPreview1), view.findViewById(R.id.colorPreview2), view.findViewById(R.id.colorPreview3) };
-            if (previews[0] != null && previewColors != null && previewColors.length > 0)
+            View previewLayout = view.findViewById(R.id.layout_colorPreview);
+            View[] previews = new View[] {
+                    view.findViewById(R.id.colorPreview0), view.findViewById(R.id.colorPreview1),
+                    view.findViewById(R.id.colorPreview2), view.findViewById(R.id.colorPreview3),
+                    view.findViewById(R.id.colorPreview4), view.findViewById(R.id.colorPreview5),
+                    view.findViewById(R.id.colorPreview6) };
+
+            boolean showPreview = (isDropdown ? showPreview_dropdown : showPreview_normal);
+            if (showPreview && previews[0] != null && previewColors != null && previewColors.length > 0)
             {
                 for (int i=0; i<previews.length; i++)
                 {
@@ -626,6 +664,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
                         }
                     }
                 }
+                previewLayout.setVisibility(View.VISIBLE);
 
             } else {
                 for (View v : previews) {
@@ -633,6 +672,7 @@ public class ColorValuesSelectFragment extends ColorValuesFragment
                         v.setVisibility(View.GONE);
                     }
                 }
+                previewLayout.setVisibility(View.GONE);
             }
 
             /*if (selectedItem != null && item.colorsID.equals(selectedItem.colorsID)) {

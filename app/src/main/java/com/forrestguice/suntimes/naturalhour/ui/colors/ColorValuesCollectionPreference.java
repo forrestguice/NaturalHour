@@ -77,6 +77,7 @@ public class ColorValuesCollectionPreference extends Preference
             if (previewArrayID != 0) {
                 setPreviewKeys(context.getResources().getStringArray(previewArrayID));
             }
+            setWidgetLayoutResource(R.layout.layout_listitem_colors1);
 
         } finally {
             a.recycle();
@@ -89,9 +90,10 @@ public class ColorValuesCollectionPreference extends Preference
         super.onBindViewHolder(holder);
 
         View view = holder.itemView;
-        if (collection != null && !previewKeys.isEmpty())
+        View previewLayout = view.findViewById(R.id.layout_colorPreview);
+        if (collection != null && !previewKeys.isEmpty() && previewLayout != null)
         {
-            int[] previewViewIDs = new int[] { R.id.colorPreview0, R.id.colorPreview1, R.id.colorPreview2 };
+            int[] previewViewIDs = new int[] { R.id.colorPreview0, R.id.colorPreview1, R.id.colorPreview2, R.id.colorPreview3, R.id.colorPreview4, R.id.colorPreview5, R.id.colorPreview6 };
 
             ColorValues values = collection.getSelectedColors(getContext(), getAppWidgetID(), getColorTag());
             if (values == null) {
@@ -111,6 +113,10 @@ public class ColorValuesCollectionPreference extends Preference
                     }
                 }
             }
+            previewLayout.setVisibility(View.VISIBLE);
+
+        } else if (previewLayout != null) {
+            previewLayout.setVisibility(View.GONE);
         }
     }
 

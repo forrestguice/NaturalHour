@@ -164,7 +164,7 @@ public class MainActivity extends AppCompatActivity
 
         sheetDialog = new ColorValuesSheetFragment();
         sheetDialog.setAppWidgetID(getResources().getBoolean(R.bool.is_nightmode) ? -1 : 0);
-        //sheetDialog.setPreviewKeys(ClockColorValues.COLOR_FACE_NIGHT, ClockColorValues.COLOR_FRAME, ClockColorValues.COLOR_FACE_AM, ClockColorValues.COLOR_FACE_PM);
+        sheetDialog.setPreviewKeys(SettingsActivity.NaturalHourPreferenceFragment.COLOR_PREVIEW_KEYS);
 
         ColorValuesEditFragment.ColorValuesEditViewModel editViewModel = new androidx.lifecycle.ViewModelProvider(MainActivity.this).get(ColorValuesEditFragment.ColorValuesEditViewModel.class);
         editViewModel.setShowAlpha(true);
@@ -182,6 +182,11 @@ public class MainActivity extends AppCompatActivity
         View timezoneButton = findViewById(R.id.bottombar_button_layout1);
         if (timezoneButton != null) {
             timezoneButton.setOnClickListener(onTimeZoneClick);
+        }
+
+        FloatingActionButton fab_today = findViewById(R.id.fab_today);
+        if (fab_today != null) {
+            fab_today.setOnClickListener(onFabClick_resetToToday);
         }
 
         FloatingActionButton fab_toggleFullscreen = findViewById(R.id.fab_togglefullscreen);
@@ -349,9 +354,11 @@ public class MainActivity extends AppCompatActivity
         FragmentManager fragments = getSupportFragmentManager();
         NaturalHourFragment fragment = (NaturalHourFragment) fragments.findFragmentById(R.id.naturalhour_fragment);
         if (fragment != null) {
+            fragment.setFullscreen(isFullscreen());
+            fragment.setShowDate(AppSettings.getClockFlag(context, NaturalHourClockBitmap.FLAG_SHOW_DATECARD));
             fragment.setSuntimesInfo(suntimesInfo,
                     AppSettings.fromTimeZoneMode(context, AppSettings.getTimeZoneMode(context), suntimesInfo),
-                    AppSettings.fromTimeFormatMode(context, AppSettings.getTimeFormatMode(context), suntimesInfo));
+                    AppSettings.fromTimeFormatMode(context, AppSettings.getTimeFormatMode(context), suntimesInfo));    // calls adapter.notifyDatasetChanged
         }
 
         TextView timeformatText = (TextView) findViewById(R.id.bottombar_button0);
@@ -382,6 +389,9 @@ public class MainActivity extends AppCompatActivity
             timezoneView.setEnabled(!isLocked);
         }
 
+        FloatingActionButton fab_today = findViewById(R.id.fab_today);
+        setFabVisible(fab_today, (fragment != null && !fragment.isShowingToday()));
+
         FloatingActionButton fab_toggleFullscreen = findViewById(R.id.fab_togglefullscreen);
         if (fab_toggleFullscreen != null)
         {
@@ -396,6 +406,9 @@ public class MainActivity extends AppCompatActivity
             if (fragment != null) {
                 fragment.setCardListener(new NaturalHourFragment.NaturalHourAdapterListener()
                 {
+                    public void onCardScrolled(int position) {
+                        setFabVisible(fab_today, !fragment.isShowingToday());
+                    }
                     public void onClockClick(int position) {
                         fragment.announceTime();
                     }
@@ -410,6 +423,17 @@ public class MainActivity extends AppCompatActivity
                         return false;
                     }
                 });
+            }
+        }
+    }
+
+    protected void setFabVisible(@Nullable FloatingActionButton button, boolean value)
+    {
+        if (button != null) {
+            if (value) {
+                button.show();
+            } else {
+                button.hide();
             }
         }
     }
@@ -710,6 +734,19 @@ public class MainActivity extends AppCompatActivity
             } else hideBottomSheet();
         } else super.onBackPressed();
     }
+
+    private final View.OnClickListener onFabClick_resetToToday = new View.OnClickListener()
+    {
+        @Override
+        public void onClick(View v)
+        {
+            FragmentManager fragments = getSupportFragmentManager();
+            NaturalHourFragment fragment = (NaturalHourFragment) fragments.findFragmentById(R.id.naturalhour_fragment);
+            if (fragment != null) {
+                fragment.showToday(true);
+            }
+        }
+    };
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////////////////////////////////////////////////////////////
