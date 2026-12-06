@@ -11,6 +11,7 @@ This is an add-on for Suntimes. It depends on <a href="https://f-droid.org/en/pa
 * The app announces the current time (and roman hour) when the clock is clicked.
 
 Options for:
+
 * time zone (local mean time, apparent solar time, UTC, system, or app time zone), and time format (24hr, 12hr, or 6hr).
 * other equinoctial hours; Babylonian, Italic, Italian Civil, or Julian.
 * temporal hours; the day begins at sunrise/sunset (12), dawn/dusk (12), dawn (24), sunrise (24), noon (24), sunset (24), or dusk (24).
@@ -22,4 +23,5 @@ Options for:
 * fullscreen mode (over the home screen wallpaper).
 
 The following permissions are required:
-* <small><u>suntimes.permission.READ_CALCULATOR</u></small> is used to read data from the Suntimes provider.
+
+* <u>suntimes.permission.READ_CALCULATOR</u> is used to read data from the Suntimes provider.

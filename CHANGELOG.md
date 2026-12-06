@@ -1,5 +1,24 @@
 ~
 
+### v0.3.4 (2026-12-05)
+* adds floating action button (replaces "today" menu item).
+* adds option to "keep screen on" when in fullscreen mode (#48).
+* adds option to "show/hide the date card" when in fullscreen mode.
+* adds option "Numerals (Inner Dial)"; the existing option is renamed "Numerals (Outer Dial)".
+* adds numerals; Brahmi, Braille, Chuvash, Cuneiform, Cyrillic, Coptic, Eastern Arabic, Egyptian, and Kanji.
+* adds default clock colors; "Material You" (api31+); modifies the default "Light" scheme.
+* adds default clock colors; "Blue", "Cyan", "Green", "Indigo", "Magenta", and "Orange" material schemes.
+* fixes ambiguous color labels (#51); changes colors to differentiate between major and minor labels on the inner dial.
+* enhances the color selector so that it shows a preview and is sorted by name.
+* fixes bug where "transparency in the label color cause the clock to disappear" (#50).
+* fixes bug when "displaying Greek numerals 20+".
+* build: updates `targetSdkVersion` and `compileSdk` to `34` (Android 14).
+* build: updates gradle version to 8.7; updates agp version to 8.5.2.
+* build: updates SuntimesAddon to 0.5.1; adds dependency on `SuntimesAddon/build-logic/localization`.
+* refactors deprecated api (ViewModelProviders.of, onPrepareOptionsPanel, startActivityAndCollapse).
+* the source code is now mirrored to Codeberg (https://codeberg.org/forrestguice/NaturalHour).
+* this release rotates the apk signing key.
+
 ### v0.3.3 (2026-06-29)
 * adds "Material You" app themes (api31+).
 * adds support for `show coordinates` option (requires Suntimes v0.17.0+).
