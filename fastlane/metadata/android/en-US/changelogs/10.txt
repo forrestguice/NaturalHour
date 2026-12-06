@@ -1,6 +1,6 @@
 - adds option "Numerals (Inner Dial)".
 - adds numerals; Brahmi, Braille, Chuvash, Cuneiform, Cyrillic, Coptic, Eastern Arabic, Egyptian, and Kanji.
-- adds clock colors; "Material You" (api31+),
+- adds clock colors; "Material You" (api31+).
 - adds clock colors; "Blue", "Cyan", "Green", "Indigo", "Magenta", and "Orange".
 - adds option to "keep screen on" when in fullscreen mode (#48).
 - fixes bug where "transparency in the label color cause the clock to disappear" (#50).

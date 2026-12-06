@@ -24,4 +24,4 @@ Options for:
 
 The following permissions are required:
 
-* <small><u>suntimes.permission.READ_CALCULATOR</u></small> is used to read data from the Suntimes provider.
+* <u>suntimes.permission.READ_CALCULATOR</u> is used to read data from the Suntimes provider.
